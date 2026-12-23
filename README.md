@@ -1,3 +1,5 @@
+<p align="left"><img src="logo-progen.svg" alt="ProGen" height="48"></p>
+
 # ProGen — Générateur de supports professionnels
 
 **ProGen** est une suite web **100 % autonome et marque-blanche** pour générer des supports d'identité professionnelle directement dans le navigateur — sans backend, sans inscription et utilisable hors-ligne.

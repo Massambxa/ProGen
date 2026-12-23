@@ -4,6 +4,7 @@
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>ProGen — Générateur de signatures e-mail</title>
+<link rel="icon" type="image/svg+xml" href="favicon.svg">
 <style>
   :root { --navy:#0A1D37; --blue:#0E85CC; --ink:#0A1D37; --muted:#5B6B80; --line:#D9E1EA; --bg:#F1F5F9; }
   * { box-sizing:border-box; }
@@ -62,7 +63,7 @@
 <header>
   <div class="in">
     <div class="left">
-      <img id="headLogo" alt="Logo entreprise">
+      <a href="index.html" style="display:block"><img src="logo-progen.svg" alt="ProGen"></a>
       <div class="sep" aria-hidden="true"></div>
       <div>
         <h1>Générateur de signature e-mail</h1>
@@ -133,18 +134,18 @@
       <div>
         <label for="civ">Civilité</label>
         <select id="civ">
+          <option value="" selected>Aucune</option>
           <option value="M.">M.</option>
-          <option value="Mme" selected>Mme</option>
-          <option value="">Aucune</option>
+          <option value="Mme">Mme</option>
         </select>
       </div>
       <div>
         <label for="name">Prénom et NOM (avec les accents)</label>
-        <input id="name" value="Aminata DIALLO" placeholder="Ex. Aminata DIALLO">
+        <input id="name" value="" placeholder="Ex. Prénom NOM">
       </div>
       <div>
         <label for="title">Poste / Fonction</label>
-        <input id="title" value="Directrice Générale" placeholder="Ex. Directrice Générale">
+        <input id="title" value="" placeholder="Ex. Fonction / Poste">
       </div>
       <div>
         <label for="email">Adresse e-mail</label>
@@ -186,17 +187,17 @@
 (function () {
   var $ = function (id) { return document.getElementById(id); };
   var esc = function (s) { return (s || '').replace(/[&<>"']/g, function (c) { return {'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]; }); };
-  var KEY = 'brandkit_company_v1';
+  var KEY = 'progen_company_v2';
   var DEFAULTS = {
-    name: 'NOVA INDUSTRIES',
-    legal: 'NOVA INDUSTRIES SARL',
-    phone: '+221 77 000 00 00',
+    name: '',
+    legal: '',
+    phone: '',
     fixe: '',
-    email: 'contact@novaindustries.com',
-    web: 'www.novaindustries.com',
-    addr: 'Avenue de l’Indépendance, Dakar, Sénégal',
-    slogan: 'L’excellence au service de vos projets.',
-    activities: 'Ingénierie · Maintenance · Conseil · Formation',
+    email: '',
+    web: '',
+    addr: '',
+    slogan: '',
+    activities: '',
     primary: '#0A1D37',
     accent: '#0E85CC',
     logoData: '',
@@ -230,7 +231,6 @@
     document.documentElement.style.setProperty('--navy', brand.primary);
     document.documentElement.style.setProperty('--ink', brand.primary);
     document.documentElement.style.setProperty('--blue', brand.accent);
-    $('headLogo').src = brand.logoData || brand.logoUrl || defaultLogoSvg(brand.name, brand.primary, brand.accent);
   }
 
   var currentTpl = 'classic';

@@ -4,6 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>ProGen — Générateur de supports professionnels</title>
+<link rel="icon" type="image/svg+xml" href="favicon.svg">
 <style>
   :root { --primary:#0A1D37; --accent:#0E85CC; --ink:#0F172A; --muted:#5B6B80; --line:#DCE3EC; --bg:#F1F5F9; }
   * { box-sizing:border-box; }
@@ -65,10 +66,11 @@
 <header>
   <div class="in">
     <div class="brand">
-      <div class="brand-mark" id="headLogo">PG</div>
+      <img src="logo-progen.svg" alt="ProGen" style="height:38px;width:auto;display:block">
+      <div style="width:1px;height:28px;background:var(--line)"></div>
       <div>
-        <h1 id="headTitle">ProGen</h1>
-        <p>Générateur de supports professionnels — 100 % local, sans serveur</p>
+        <h1 id="headTitle" style="font-size:15px">Générateur de supports professionnels</h1>
+        <p>100 % local, sans serveur — Badges, cartes de visite &amp; signatures</p>
       </div>
     </div>
     <span class="pill">Badges · Cartes de visite · Signatures e-mail</span>
@@ -203,17 +205,17 @@
 
 <script>
 (function () {
-  var KEY = 'brandkit_company_v1';
+  var KEY = 'progen_company_v2';
   var DEFAULTS = {
-    name: 'NOVA INDUSTRIES',
-    legal: 'NOVA INDUSTRIES SARL',
-    phone: '+221 77 000 00 00',
+    name: '',
+    legal: '',
+    phone: '',
     fixe: '',
-    email: 'contact@novaindustries.com',
-    web: 'www.novaindustries.com',
-    addr: 'Avenue de l’Indépendance, Dakar, Sénégal',
-    slogan: 'L’excellence au service de vos projets.',
-    activities: 'Ingénierie · Maintenance · Conseil · Formation',
+    email: '',
+    web: '',
+    addr: '',
+    slogan: '',
+    activities: '',
     primary: '#0A1D37',
     accent: '#0E85CC',
     logoData: '',
@@ -230,10 +232,8 @@
   function applyTheme() {
     document.documentElement.style.setProperty('--primary', profile.primary);
     document.documentElement.style.setProperty('--accent', profile.accent);
-    $('headTitle').textContent = 'ProGen — ' + (profile.name || 'Générateur de supports professionnels');
     var src = profile.logoData || profile.logoUrl;
-    $('logoPrev').innerHTML = src ? '<img src="' + src + '" alt="Logo">' : '<span style="font-size:11px;color:#94A3B8">Par défaut</span>';
-    $('headLogo').innerHTML = src ? '<img src="' + src + '" alt="Logo">' : 'PG';
+    $('logoPrev').innerHTML = src ? '<img src="' + src + '" alt="Logo">' : '<span style="font-size:11px;color:#94A3B8">Aucun</span>';
   }
 
   function fillForm() {
