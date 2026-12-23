@@ -1,0 +1,318 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Générateur de signature e-mail — Corporate Identity Kit</title>
+<style>
+  :root { --navy:#0A1D37; --blue:#0E85CC; --ink:#0A1D37; --muted:#5B6B80; --line:#D9E1EA; --bg:#F1F5F9; }
+  * { box-sizing:border-box; }
+  body { margin:0; background:var(--bg); color:var(--ink); font-family:'Segoe UI',Arial,sans-serif; }
+  header { background:#fff; border-bottom:3px solid var(--blue); padding:14px 24px; }
+  header .in { max-width:860px; margin:0 auto; display:flex; align-items:center; justify-content:space-between; flex-wrap:wrap; gap:14px; }
+  header .left { display:flex; align-items:center; gap:14px; }
+  header img { height:36px; max-width:150px; object-fit:contain; display:block; }
+  header .sep { width:1px; height:28px; background:var(--line); }
+  header h1 { margin:0; font-size:17px; color:var(--navy); }
+  header p { margin:3px 0 0; font-size:12.5px; color:var(--muted); }
+  .nav-links { display:flex; gap:8px; flex-wrap:wrap; }
+  .nav-links a { text-decoration:none; font-size:12.5px; font-weight:700; color:var(--navy); padding:7px 12px; border-radius:8px; border:1px solid var(--line); background:#fff; }
+  .nav-links a:hover { background:#F8FAFC; border-color:var(--blue); color:var(--blue); }
+
+  main { max-width:860px; margin:24px auto; padding:0 16px 40px; }
+  .card { background:#fff; border:1px solid var(--line); border-radius:12px; padding:20px; margin-bottom:20px; }
+  details.brand-cfg { border:1px solid var(--line); border-radius:10px; background:#F8FAFC; margin-bottom:18px; }
+  details.brand-cfg summary { padding:11px 14px; font-size:13.5px; font-weight:700; color:var(--navy); cursor:pointer; list-style:none; display:flex; align-items:center; justify-content:space-between; }
+  details.brand-cfg summary::-webkit-details-marker { display:none; }
+  details.brand-cfg summary::after { content:'▾'; color:var(--blue); }
+  details.brand-cfg[open] summary::after { transform:rotate(180deg); }
+  .brand-cfg-body { padding:12px 14px 14px; border-top:1px solid var(--line); }
+
+  .grid { display:grid; grid-template-columns:1fr 1fr; gap:14px; }
+  .full { grid-column:1 / -1; }
+  label { display:block; font-size:12px; font-weight:600; color:var(--navy); margin-bottom:4px; }
+  input, select, textarea { width:100%; padding:9px 11px; font-size:14px; border:1px solid #C3CEDA; border-radius:8px; font-family:inherit; color:var(--ink); background:#fff; }
+  input:focus, select:focus, textarea:focus { outline:3px solid rgba(14,133,204,.22); border-color:var(--blue); }
+  .color-pair { display:flex; gap:12px; align-items:center; flex-wrap:wrap; }
+  .color-pair label { display:flex; align-items:center; gap:6px; margin:0; }
+  .color-pair input[type=color] { width:36px; height:32px; padding:2px; cursor:pointer; }
+  .hint { font-size:11.5px; color:var(--muted); margin-top:3px; }
+  .actions { display:flex; gap:10px; flex-wrap:wrap; margin-top:16px; }
+  button, .mini-btn { padding:10px 18px; font-size:14px; font-weight:600; border-radius:8px; border:1px solid var(--blue); cursor:pointer; font-family:inherit; display:inline-flex; align-items:center; justify-content:center; }
+  .mini-btn { padding:6px 12px; font-size:12px; border-color:#C3CEDA; background:#fff; color:var(--navy); }
+  .primary { background:var(--blue); color:#fff; }
+  .primary:hover { filter:brightness(.92); }
+  .secondary { background:#fff; color:var(--navy); border-color:#C3CEDA; }
+  .secondary:hover { background:#F8FAFC; }
+  #status { font-size:13px; font-weight:600; color:#15803d; align-self:center; }
+  .preview-wrap { overflow-x:auto; background:#fff; border:1px dashed #CBD5E1; border-radius:8px; padding:14px; }
+  h2 { font-size:14px; margin:0 0 12px; color:var(--navy); text-transform:uppercase; letter-spacing:.5px; }
+  ol { margin:0; padding-left:20px; font-size:13px; line-height:1.65; color:#334155; }
+  @media (max-width:640px) { .grid { grid-template-columns:1fr; } header .sep { display:none; } }
+</style>
+</head>
+<body>
+<header>
+  <div class="in">
+    <div class="left">
+      <img id="headLogo" alt="Logo entreprise">
+      <div class="sep" aria-hidden="true"></div>
+      <div>
+        <h1>Générateur de signature e-mail</h1>
+        <p>Signature HTML compatible Outlook, Gmail &amp; Apple Mail</p>
+      </div>
+    </div>
+    <nav class="nav-links" aria-label="Navigation">
+      <a href="index.html">← Accueil</a>
+      <a href="badges.html">Badges</a>
+      <a href="cartes-visite.html">Cartes de visite</a>
+    </nav>
+  </div>
+</header>
+
+<main>
+  <div class="card">
+    <details class="brand-cfg">
+      <summary>Personnaliser l'entreprise</summary>
+      <div class="brand-cfg-body">
+        <div class="grid">
+          <div><label for="cName">Nom de l'entreprise</label><input id="cName"></div>
+          <div><label for="cLegal">Raison sociale / Mentions légales</label><input id="cLegal"></div>
+          <div><label for="cWeb">Site web</label><input id="cWeb"></div>
+          <div><label for="cAddr">Adresse</label><input id="cAddr"></div>
+          <div class="full"><label for="cSlogan">Slogan</label><input id="cSlogan"></div>
+          <div class="full"><label for="cActivities">Expertises (séparées par ·)</label><input id="cActivities"></div>
+          <div class="full">
+            <label for="cLogoUrl">URL HTTPS du logo (recommandé pour Gmail &amp; Outlook)</label>
+            <input id="cLogoUrl" type="url" placeholder="https://votre-site.com/logo.png">
+            <div class="hint">Ou importer un fichier local ci-dessous pour l'aperçu.</div>
+          </div>
+          <div class="full">
+            <div class="color-pair">
+              <label><input type="color" id="cPrimary"> Principale</label>
+              <label><input type="color" id="cAccent"> Accent</label>
+              <label class="mini-btn">Logo local…<input type="file" id="cLogoFile" accept="image/*" hidden></label>
+              <button type="button" class="mini-btn" id="cLogoClear">Défaut</button>
+            </div>
+          </div>
+        </div>
+      </div>
+    </details>
+
+    <div class="grid">
+      <div>
+        <label for="civ">Civilité</label>
+        <select id="civ">
+          <option value="M.">M.</option>
+          <option value="Mme" selected>Mme</option>
+          <option value="">Aucune</option>
+        </select>
+      </div>
+      <div>
+        <label for="name">Prénom et NOM (avec les accents)</label>
+        <input id="name" value="Aminata DIALLO" placeholder="Ex. Aminata DIALLO">
+      </div>
+      <div>
+        <label for="title">Poste / Fonction</label>
+        <input id="title" value="Directrice Générale" placeholder="Ex. Directrice Générale">
+      </div>
+      <div>
+        <label for="email">Adresse e-mail</label>
+        <input id="email" type="email" placeholder="prenom.nom@entreprise.com">
+      </div>
+      <div>
+        <label for="mobile">Téléphone mobile</label>
+        <input id="mobile" placeholder="+221 77 000 00 00">
+      </div>
+      <div>
+        <label for="fixe">Téléphone fixe (optionnel)</label>
+        <input id="fixe" placeholder="+221 33 800 00 00">
+      </div>
+    </div>
+    <div class="actions">
+      <button class="primary" id="copy">Copier la signature</button>
+      <button class="secondary" id="download">Télécharger le fichier .html</button>
+      <span id="status" role="status" aria-live="polite"></span>
+    </div>
+  </div>
+
+  <div class="card">
+    <h2>Aperçu</h2>
+    <div class="preview-wrap"><div id="preview"></div></div>
+  </div>
+
+  <div class="card">
+    <h2>Installer la signature</h2>
+    <ol>
+      <li><b>Outlook Windows</b> : Fichier › Options › Courrier › Signatures › Nouveau, puis coller (Ctrl+V).</li>
+      <li><b>Outlook Mac</b> : Outlook › Réglages › Signatures › +, puis coller (Cmd+V).</li>
+      <li><b>Gmail</b> : Paramètres › Voir tous les paramètres › Général › Signature › Créer, puis coller (Ctrl+V).</li>
+      <li><b>Mail (Apple)</b> : Mail › Réglages › Signatures › +, coller, puis <u>décocher</u> « Toujours utiliser ma police par défaut ».</li>
+    </ol>
+  </div>
+</main>
+
+<script>
+(function () {
+  var $ = function (id) { return document.getElementById(id); };
+  var esc = function (s) { return (s || '').replace(/[&<>"']/g, function (c) { return {'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]; }); };
+  var KEY = 'brandkit_company_v1';
+  var DEFAULTS = {
+    name: 'NOVA INDUSTRIES',
+    legal: 'NOVA INDUSTRIES SARL',
+    phone: '+221 77 000 00 00',
+    fixe: '',
+    email: 'contact@novaindustries.com',
+    web: 'www.novaindustries.com',
+    addr: 'Avenue de l’Indépendance, Dakar, Sénégal',
+    slogan: 'L’excellence au service de vos projets.',
+    activities: 'Ingénierie · Maintenance · Conseil · Formation',
+    primary: '#0A1D37',
+    accent: '#0E85CC',
+    logoData: '',
+    logoUrl: ''
+  };
+
+  var brand;
+  try { brand = Object.assign({}, DEFAULTS, JSON.parse(localStorage.getItem(KEY) || '{}')); }
+  catch (e) { brand = Object.assign({}, DEFAULTS); }
+
+  function defaultLogoSvg(name, primary, accent) {
+    var txt = (name || 'ENTREPRISE').toUpperCase().replace(/[<>&"]/g, '');
+    var svg = '<svg xmlns="http://www.w3.org/2000/svg" width="240" height="72" viewBox="0 0 240 72">' +
+      '<polygon points="34,6 60,21 60,51 34,66 8,51 8,21" fill="' + primary + '"/>' +
+      '<polygon points="34,16 51,26 51,46 34,56 17,46 17,26" fill="none" stroke="' + accent + '" stroke-width="4"/>' +
+      '<text x="34" y="42" text-anchor="middle" fill="#ffffff" font-family="Arial,sans-serif" font-size="18" font-weight="800">' + (txt.slice(0,2) || 'CI') + '</text>' +
+      '<text x="72" y="43" fill="' + primary + '" font-family="Arial,sans-serif" font-size="18" font-weight="800">' + txt.slice(0,14) + '</text>' +
+      '</svg>';
+    return 'data:image/svg+xml;charset=utf-8,' + encodeURIComponent(svg);
+  }
+
+  function telHref(num) {
+    var digits = num.replace(/\D/g, '');
+    return digits ? '+' + digits : '';
+  }
+  function webHref(w) {
+    return /^https?:\/\//i.test(w) ? w : 'https://' + w;
+  }
+
+  function applyTheme() {
+    document.documentElement.style.setProperty('--navy', brand.primary);
+    document.documentElement.style.setProperty('--ink', brand.primary);
+    document.documentElement.style.setProperty('--blue', brand.accent);
+    $('headLogo').src = brand.logoData || brand.logoUrl || defaultLogoSvg(brand.name, brand.primary, brand.accent);
+  }
+
+  function build() {
+    var pCol = brand.primary || '#0A1D37';
+    var aCol = brand.accent || '#0E85CC';
+    var aHex = aCol.replace('#', '');
+    var civ = $('civ').value;
+    var fullName = (civ ? civ + ' ' : '') + ($('name').value.trim() || 'Prénom NOM');
+    var title = $('title').value.trim() || 'Intitulé du poste';
+    var mobile = $('mobile').value.trim();
+    var fixe = $('fixe').value.trim();
+    var email = $('email').value.trim();
+
+    var phones = [];
+    if (mobile) phones.push('<a href="tel:' + telHref(mobile) + '" style="color:' + pCol + ';text-decoration:none;font-weight:600;">' + esc(mobile) + '</a>');
+    if (fixe) phones.push('<a href="tel:' + telHref(fixe) + '" style="color:#334155;text-decoration:none;font-weight:500;">' + esc(fixe) + '</a>');
+
+    var phoneRow = phones.length
+      ? '<tr><td style="padding:0 0 5px 0;"><table cellpadding="0" cellspacing="0" border="0" role="presentation" style="border-collapse:collapse;"><tr><td width="24" valign="middle" style="width:24px;padding:0 8px 0 0;"><img src="https://img.icons8.com/ios-filled/50/' + aHex + '/phone.png" width="15" height="15" alt="Tél" style="display:block;border:0;width:15px;height:15px;"></td><td valign="middle" style="font-family:\'Segoe UI\',Arial,sans-serif;font-size:13px;line-height:18px;color:#334155;">' + phones.join(' <span style="color:#94a3b8;">/</span> ') + '</td></tr></table></td></tr>'
+      : '';
+
+    var emailRow = email
+      ? '<tr><td style="padding:0 0 5px 0;"><table cellpadding="0" cellspacing="0" border="0" role="presentation" style="border-collapse:collapse;"><tr><td width="24" valign="middle" style="width:24px;padding:0 8px 0 0;"><img src="https://img.icons8.com/ios-filled/50/' + aHex + '/new-post.png" width="15" height="15" alt="Email" style="display:block;border:0;width:15px;height:15px;"></td><td valign="middle"><a href="mailto:' + esc(email) + '" style="font-family:\'Segoe UI\',Arial,sans-serif;font-size:13px;line-height:18px;color:#334155;text-decoration:none;font-weight:500;">' + esc(email) + '</a></td></tr></table></td></tr>'
+      : '';
+
+    var webRow = brand.web
+      ? '<tr><td style="padding:0 0 5px 0;"><table cellpadding="0" cellspacing="0" border="0" role="presentation" style="border-collapse:collapse;"><tr><td width="24" valign="middle" style="width:24px;padding:0 8px 0 0;"><img src="https://img.icons8.com/ios-filled/50/' + aHex + '/internet.png" width="15" height="15" alt="Web" style="display:block;border:0;width:15px;height:15px;"></td><td valign="middle"><a href="' + esc(webHref(brand.web)) + '" target="_blank" style="font-family:\'Segoe UI\',Arial,sans-serif;font-size:13px;line-height:18px;color:' + aCol + ';text-decoration:none;font-weight:600;">' + esc(brand.web) + '</a></td></tr></table></td></tr>'
+      : '';
+
+    var addrRow = brand.addr
+      ? '<tr><td style="padding:0 0 11px 0;"><table cellpadding="0" cellspacing="0" border="0" role="presentation" style="border-collapse:collapse;"><tr><td width="24" valign="middle" style="width:24px;padding:0 8px 0 0;"><img src="https://img.icons8.com/ios-filled/50/' + aHex + '/marker.png" width="15" height="15" alt="Adresse" style="display:block;border:0;width:15px;height:15px;"></td><td valign="middle"><span style="font-family:\'Segoe UI\',Arial,sans-serif;font-size:12.5px;line-height:17px;color:#334155;">' + esc(brand.addr) + '</span></td></tr></table></td></tr>'
+      : '';
+
+    var sloganRow = brand.slogan
+      ? '<tr><td style="font-family:Georgia,\'Times New Roman\',serif;font-size:12.5px;line-height:17px;color:' + pCol + ';padding:2px 0 0 0;font-weight:bold;font-style:italic;">' + esc(brand.slogan) + '</td></tr>'
+      : '';
+
+    var logoSrc = brand.logoUrl || brand.logoData || defaultLogoSvg(brand.name, pCol, aCol);
+    var acts = (brand.activities || '').split(/[·•|\/\n]+/).map(function (s) { return s.trim(); }).filter(Boolean);
+    var actRows = acts.map(function (a) {
+      return '<tr><td style="font-family:\'Segoe UI\',Arial,sans-serif;font-size:11.5px;line-height:17px;color:#475569;white-space:nowrap;"><span style="color:' + aCol + ';font-weight:bold;">&#10003;</span>&nbsp;' + esc(a) + '</td></tr>';
+    }).join('');
+
+    return '<table cellpadding="0" cellspacing="0" border="0" role="presentation" width="650" style="border-collapse:collapse;width:650px;background-color:#ffffff;">' +
+      '<tr><td style="padding:12px 10px 10px 10px;"><table cellpadding="0" cellspacing="0" border="0" role="presentation" width="630" style="border-collapse:collapse;"><tr>' +
+      '<td valign="top" width="355" style="width:355px;padding:0 16px 0 0;border-right:2px solid #e2e8f0;"><table cellpadding="0" cellspacing="0" border="0" role="presentation" width="100%" style="border-collapse:collapse;">' +
+      '<tr><td style="font-family:\'Segoe UI\',Arial,sans-serif;font-size:20px;line-height:24px;color:' + pCol + ';padding:0 0 3px 0;font-weight:bold;">' + esc(fullName) + '</td></tr>' +
+      '<tr><td style="font-family:\'Segoe UI\',Arial,sans-serif;font-size:15px;line-height:19px;color:' + aCol + ';padding:0 0 8px 0;font-weight:600;">' + esc(title) + '</td></tr>' +
+      '<tr><td style="padding:0 0 11px 0;"><table cellpadding="0" cellspacing="0" border="0" role="presentation" width="42" style="border-collapse:collapse;"><tr><td height="3" style="height:3px;line-height:3px;font-size:1px;background-color:' + aCol + ';">&nbsp;</td></tr></table></td></tr>' +
+      phoneRow + emailRow + webRow + addrRow + sloganRow +
+      '</table></td>' +
+      '<td valign="top" width="257" style="width:257px;padding:0 0 0 18px;"><table cellpadding="0" cellspacing="0" border="0" role="presentation" width="100%" style="border-collapse:collapse;">' +
+      '<tr><td style="padding:0 0 12px 0;"><a href="' + esc(brand.web ? webHref(brand.web) : '#') + '" target="_blank" style="text-decoration:none;"><img src="' + logoSrc + '" width="155" alt="' + esc(brand.name) + '" style="display:block;border:0;width:155px;max-height:56px;object-fit:contain;"></a></td></tr>' +
+      (acts.length ? '<tr><td style="font-family:\'Segoe UI\',Arial,sans-serif;font-size:12px;line-height:16px;color:' + pCol + ';padding:0 0 6px 0;font-weight:bold;text-transform:uppercase;letter-spacing:0.6px;">NOS EXPERTISES</td></tr>' + actRows : '') +
+      '</table></td></tr></table></td></tr>' +
+      '<tr><td style="padding:4px 0 0 0;"><table cellpadding="0" cellspacing="0" border="0" role="presentation" width="650" style="border-collapse:collapse;width:650px;border-top:3px solid ' + aCol + ';background-color:#f4f7fa;">' +
+      '<tr><td style="font-family:\'Segoe UI\',Arial,sans-serif;font-size:10px;line-height:14px;color:' + pCol + ';padding:8px 14px 3px 14px;font-weight:bold;">' + esc(brand.legal || brand.name) + '</td></tr>' +
+      '<tr><td style="font-family:\'Segoe UI\',Arial,sans-serif;font-size:9px;line-height:12px;color:#64748b;padding:0 14px 4px 14px;">Merci de n\'imprimer ce courriel que si nécessaire.</td></tr>' +
+      '<tr><td style="font-family:\'Segoe UI\',Arial,sans-serif;font-size:8.5px;line-height:12px;color:#94a3b8;padding:0 14px 8px 14px;">Ce message et ses pièces jointes sont confidentiels. Si vous n\'êtes pas le destinataire, merci de le supprimer.</td></tr>' +
+      '</table></td></tr></table>';
+  }
+
+  function render() { applyTheme(); $('preview').innerHTML = build(); }
+
+  function fillInputs() {
+    $('cName').value = brand.name; $('cLegal').value = brand.legal;
+    $('cWeb').value = brand.web; $('cAddr').value = brand.addr;
+    $('cSlogan').value = brand.slogan; $('cActivities').value = brand.activities;
+    $('cLogoUrl').value = brand.logoUrl; $('cPrimary').value = brand.primary; $('cAccent').value = brand.accent;
+    $('email').value = brand.email; $('mobile').value = brand.phone; $('fixe').value = brand.fixe;
+  }
+  function saveBrand() {
+    brand.name = $('cName').value.trim(); brand.legal = $('cLegal').value.trim();
+    brand.web = $('cWeb').value.trim(); brand.addr = $('cAddr').value.trim();
+    brand.slogan = $('cSlogan').value.trim(); brand.activities = $('cActivities').value.trim();
+    brand.logoUrl = $('cLogoUrl').value.trim(); brand.primary = $('cPrimary').value; brand.accent = $('cAccent').value;
+    try { localStorage.setItem(KEY, JSON.stringify(brand)); } catch (e) {}
+    render();
+  }
+  ['cName','cLegal','cWeb','cAddr','cSlogan','cActivities','cLogoUrl','cPrimary','cAccent'].forEach(function (id) { $(id).addEventListener('input', saveBrand); });
+  ['civ','name','title','email','mobile','fixe'].forEach(function (id) { $(id).addEventListener('input', render); });
+  $('cLogoFile').addEventListener('change', function (e) {
+    var f = e.target.files[0]; if (!f || !/^image\//.test(f.type)) return;
+    var r = new FileReader(); r.onload = function () { brand.logoData = r.result; saveBrand(); }; r.readAsDataURL(f);
+  });
+  $('cLogoClear').addEventListener('click', function () { brand.logoData = ''; brand.logoUrl = ''; $('cLogoUrl').value = ''; $('cLogoFile').value = ''; saveBrand(); });
+
+  function flash(msg) { $('status').textContent = msg; setTimeout(function () { $('status').textContent = ''; }, 3500); }
+  $('copy').addEventListener('click', async function () {
+    var html = build();
+    try {
+      await navigator.clipboard.write([new ClipboardItem({ 'text/html': new Blob([html], {type:'text/html'}), 'text/plain': new Blob([$('preview').innerText], {type:'text/plain'}) })]);
+      flash('Signature copiée ! Colle-la dans ta messagerie.');
+    } catch (e) {
+      var r = document.createRange(); r.selectNodeContents($('preview'));
+      var s = getSelection(); s.removeAllRanges(); s.addRange(r);
+      try { document.execCommand('copy'); flash('Signature copiée ! Colle-la dans ta messagerie.'); }
+      catch (e2) { flash('Sélection faite : fais Ctrl+C / Cmd+C.'); }
+    }
+  });
+  $('download').addEventListener('click', function () {
+    var name = $('name').value.trim() || 'signature';
+    var doc = '<!DOCTYPE html><html lang="fr"><head><meta charset="UTF-8"><title>Signature - ' + esc(name) + '</title></head><body style="margin:0;padding:0;background-color:#ffffff;">' + build() + '</body></html>';
+    var a = document.createElement('a');
+    a.href = URL.createObjectURL(new Blob([doc], {type:'text/html'}));
+    a.download = 'Signature - ' + name + '.html';
+    a.click();
+  });
+
+  fillInputs();
+  render();
+})();
+</script>
+</body>
+</html>
