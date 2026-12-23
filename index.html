@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Corporate Identity Kit — Badges, Cartes de visite &amp; Signatures</title>
+<title>ProGen — Générateur de supports professionnels</title>
 <style>
   :root { --primary:#0A1D37; --accent:#0E85CC; --ink:#0F172A; --muted:#5B6B80; --line:#DCE3EC; --bg:#F1F5F9; }
   * { box-sizing:border-box; }
@@ -65,10 +65,10 @@
 <header>
   <div class="in">
     <div class="brand">
-      <div class="brand-mark" id="headLogo">CI</div>
+      <div class="brand-mark" id="headLogo">PG</div>
       <div>
-        <h1 id="headTitle">Corporate Identity Kit</h1>
-        <p>Suite de génération marque-blanche — 100 % locale, sans serveur</p>
+        <h1 id="headTitle">ProGen</h1>
+        <p>Générateur de supports professionnels — 100 % local, sans serveur</p>
       </div>
     </div>
     <span class="pill">Badges · Cartes de visite · Signatures e-mail</span>
@@ -198,7 +198,7 @@
     <div class="status" id="status" role="status" aria-live="polite"></div>
   </section>
 
-  <footer>Corporate Identity Kit — Open-source, 100 % côté client (HTML/CSS/JS). Aucune donnée n'est envoyée sur un serveur.</footer>
+  <footer>ProGen — Générateur de supports professionnels (100 % côté client, aucune donnée envoyée sur un serveur).</footer>
 </main>
 
 <script>
@@ -230,10 +230,10 @@
   function applyTheme() {
     document.documentElement.style.setProperty('--primary', profile.primary);
     document.documentElement.style.setProperty('--accent', profile.accent);
-    $('headTitle').textContent = (profile.name || 'Corporate Identity Kit') + ' — Identity Kit';
+    $('headTitle').textContent = 'ProGen — ' + (profile.name || 'Générateur de supports professionnels');
     var src = profile.logoData || profile.logoUrl;
     $('logoPrev').innerHTML = src ? '<img src="' + src + '" alt="Logo">' : '<span style="font-size:11px;color:#94A3B8">Par défaut</span>';
-    $('headLogo').innerHTML = src ? '<img src="' + src + '" alt="Logo">' : (profile.name || 'CI').slice(0, 2).toUpperCase();
+    $('headLogo').innerHTML = src ? '<img src="' + src + '" alt="Logo">' : 'PG';
   }
 
   function fillForm() {

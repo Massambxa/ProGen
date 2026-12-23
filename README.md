@@ -1,6 +1,6 @@
-# Corporate Identity Kit
+# ProGen — Générateur de supports professionnels
 
-Suite web **100 % autonome et marque-blanche** pour générer des supports d'identité professionnelle directement dans le navigateur — sans backend, sans inscription et utilisable hors-ligne.
+**ProGen** est une suite web **100 % autonome et marque-blanche** pour générer des supports d'identité professionnelle directement dans le navigateur — sans backend, sans inscription et utilisable hors-ligne.
 
 ## Outils inclus
 
@@ -32,7 +32,7 @@ Configurez une seule fois le profil de votre entreprise depuis la page d'accueil
 
 1. Créez un nouveau dépôt sur GitHub et poussez le contenu de ce dossier (`index.html`, `badges.html`, `cartes-visite.html`, `signature.html`, `README.md`).
 2. Dans **Settings → Pages**, sélectionnez la branche `main` et le dossier `/ (root)`.
-3. Votre suite sera accessible en ligne à l'adresse `https://<votre-pseudo>.github.io/<nom-du-depot>/`.
+3. Votre suite sera accessible en ligne à l'adresse `https://massambxa.github.io/ProGen/`.
 
 ## Technologies
 
