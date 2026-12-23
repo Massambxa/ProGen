@@ -45,9 +45,16 @@ details.brand-cfg[open] summary::after { transform:rotate(180deg); }
 .color-pair input[type=color] { width:34px; height:30px; border:1px solid #C3CEDA; border-radius:6px; padding:2px; background:#fff; cursor:pointer; }
 .mini-btn { min-height:32px; padding:0 10px; font-size:12px; border-radius:7px; border:1px solid #C3CEDA; background:#fff; color:var(--navy); cursor:pointer; font-weight:600; display:inline-flex; align-items:center; }
 
-.tabs { display:flex; gap:6px; padding:4px; background:#EBF0F5; border-radius:12px; margin-bottom:18px; }
+.tabs { display:flex; gap:6px; padding:4px; background:#EBF0F5; border-radius:12px; margin-bottom:16px; }
 .tabs button { flex:1; min-height:42px; background:transparent; color:var(--muted); border-radius:9px; font-weight:700; }
 .tabs button[aria-selected=true] { background:var(--navy); color:#fff; box-shadow:0 1px 3px rgba(10,29,55,.22); }
+
+/* Sélecteur de designs */
+.tpl-picker { display:grid; grid-template-columns:repeat(4,1fr); gap:7px; margin-bottom:16px; }
+.tpl-btn { min-height:0; padding:6px 4px; border-radius:9px; border:1.5px solid var(--line); background:#fff; color:var(--navy); font-size:11px; font-weight:700; display:flex; flex-direction:column; align-items:center; gap:5px; transition:border-color .15s, box-shadow .15s; }
+.tpl-btn:hover { border-color:var(--blue); }
+.tpl-btn[aria-pressed=true] { border-color:var(--blue); background:#EFF6FB; box-shadow:0 0 0 2px rgba(14,133,204,.16); }
+.tpl-thumb { width:100%; height:26px; border-radius:5px; overflow:hidden; position:relative; border:1px solid rgba(15,23,42,.1); }
 .stage[hidden], [role=tabpanel][hidden] { display:none !important; }
 .stage.offscreen { position:fixed; left:-10000px; top:0; visibility:hidden; pointer-events:none; }
 #printArea { display:none; }
@@ -159,6 +166,37 @@ button:disabled { opacity:.6; cursor:progress; }
 .band-v { left:0; top:74.4mm; width:54mm; height:5mm; background:var(--blue); display:flex; align-items:center; justify-content:center; color:#fff; }
 .footer-clean { left:0; bottom:0; width:54mm; height:6.2mm; background:#fff; border-top:.45mm solid var(--blue); color:#334155; display:flex; align-items:center; justify-content:center; font-size:4.4pt; font-weight:600; letter-spacing:.15pt; padding:0 2mm; text-align:center; }
 
+/* ---- Variantes de design des badges ---- */
+.card .bg-layer { display:none; }
+.card[data-tpl="clean"] .bg-clean { display:block; }
+.card[data-tpl="industrial"] .bg-industrial { display:block; }
+.card[data-tpl="dark"] .bg-dark { display:block; }
+.card[data-tpl="wave"] .bg-wave { display:block; }
+
+/* Style 2 : Industriel (logo haut-gauche, bandeau marine + frise) */
+.card[data-tpl="industrial"] .logo-slot { left:2.4mm; top:2.4mm; width:17mm; height:12mm; justify-content:flex-start; }
+.card[data-tpl="industrial"] .band, .card[data-tpl="industrial"] .band-v { top:72.8mm; }
+.card[data-tpl="industrial"] .footer-clean { height:5mm; background:var(--navy); color:#fff; border-top:0; }
+
+/* Style 3 : Executive Dark (mode sombre premium) */
+.card[data-tpl="dark"] { background:var(--navy); color:#fff; }
+.card[data-tpl="dark"] .logo-slot img, .card[data-tpl="dark"] .logo-slot-verso img { filter:drop-shadow(0 0 4px rgba(255,255,255,.18)); }
+.card[data-tpl="dark"] .pring { background:var(--blue); box-shadow:0 1mm 3mm rgba(0,0,0,.45); }
+.card[data-tpl="dark"] .photo { border-color:var(--blue); background:#132A4A; }
+.card[data-tpl="dark"] .card-name { color:#fff !important; }
+.card[data-tpl="dark"] .card-poste { color:#CBD5E1 !important; }
+.card[data-tpl="dark"] .card-verso-txt { color:#CBD5E1 !important; }
+.card[data-tpl="dark"] .card-verso-txt b { color:#fff !important; }
+.card[data-tpl="dark"] .band { background:rgba(255,255,255,.08); border-top:.3mm solid rgba(255,255,255,.15); border-bottom:.3mm solid rgba(255,255,255,.15); }
+.card[data-tpl="dark"] .footer-clean { background:rgba(0,0,0,.25); color:#CBD5E1; border-top:.45mm solid var(--blue); }
+
+/* Style 4 : Vague Moderne (photo ronde + vague fluide) */
+.card[data-tpl="wave"] .pring { left:13.5mm; top:19.6mm; width:27mm; height:27mm; border-radius:50%; background:var(--blue); box-shadow:0 1mm 2.6mm rgba(10,29,55,.22); }
+.card[data-tpl="wave"] .photo, .card[data-tpl="wave"] .vphoto-box { left:14.2mm !important; top:20.3mm !important; width:25.6mm !important; height:25.6mm !important; border-radius:50% !important; border:.8mm solid #fff; }
+.card[data-tpl="wave"] .id-block { top:51.5mm !important; }
+.card[data-tpl="wave"] .band, .card[data-tpl="wave"] .band-v { left:5mm; width:44mm; top:73mm; height:5.2mm; border-radius:3mm; }
+.card[data-tpl="wave"] .footer-clean { border-top:0; color:#64748B; }
+
 @page { size:54mm 85.6mm; margin:0; }
 @media print {
   html,body { background:#fff; }
@@ -211,6 +249,22 @@ button:disabled { opacity:.6; cursor:progress; }
     <div class="tabs" role="tablist" aria-label="Type de badge">
       <button type="button" role="tab" id="tabA" aria-selected="true" aria-controls="formA">Badge personnel</button>
       <button type="button" role="tab" id="tabV" aria-selected="false" aria-controls="formV">Badge visiteur</button>
+    </div>
+
+    <h2>Style du badge</h2>
+    <div class="tpl-picker" role="group" aria-label="Style du badge">
+      <button type="button" class="tpl-btn" data-set-tpl="clean" aria-pressed="true">
+        <span class="tpl-thumb" style="background:linear-gradient(180deg,var(--navy) 14%, var(--blue) 22%, #E6F2FA 22%, #fff 70%)"></span>Épuré
+      </button>
+      <button type="button" class="tpl-btn" data-set-tpl="industrial" aria-pressed="false">
+        <span class="tpl-thumb" style="background:linear-gradient(155deg,#fff 28%, var(--navy) 29%, var(--navy) 58%, var(--blue) 62%, #fff 63%)"></span>Industriel
+      </button>
+      <button type="button" class="tpl-btn" data-set-tpl="dark" aria-pressed="false">
+        <span class="tpl-thumb" style="background:radial-gradient(circle at 50% 35%, #1A3A63, var(--navy) 75%);border-bottom:3px solid var(--blue)"></span>Dark Luxe
+      </button>
+      <button type="button" class="tpl-btn" data-set-tpl="wave" aria-pressed="false">
+        <span class="tpl-thumb" style="background:radial-gradient(ellipse at 50% -20%, var(--navy) 58%, var(--blue) 63%, #fff 66%)"></span>Vague
+      </button>
     </div>
     <div id="formA" role="tabpanel" aria-labelledby="tabA">
       <h2>Informations du collaborateur</h2>
@@ -314,18 +368,29 @@ button:disabled { opacity:.6; cursor:progress; }
 
     <div class="stage" id="stageA">
       <div class="face"><span class="fl">RECTO</span><div class="scaler">
-<div class="card" id="recto">
-  <svg class="abs card-bg" viewBox="0 0 54 85.6" preserveAspectRatio="none" aria-hidden="true">
-    <defs>
-      <linearGradient id="fadeTopA" x1="0" y1="0" x2="0" y2="1">
-        <stop class="grad-accent" offset="0%" stop-color="#0E85CC" stop-opacity="0.16"/>
-        <stop class="grad-primary" offset="45%" stop-color="#0A1D37" stop-opacity="0.04"/>
-        <stop offset="100%" stop-color="#FFFFFF" stop-opacity="0"/>
-      </linearGradient>
-    </defs>
+<div class="card" id="recto" data-tpl="clean">
+  <svg class="abs card-bg bg-layer bg-clean" viewBox="0 0 54 85.6" preserveAspectRatio="none" aria-hidden="true">
+    <defs><linearGradient id="fadeTopA" x1="0" y1="0" x2="0" y2="1"><stop class="grad-accent" offset="0%" stop-color="#0E85CC" stop-opacity="0.16"/><stop class="grad-primary" offset="45%" stop-color="#0A1D37" stop-opacity="0.04"/><stop offset="100%" stop-color="#FFFFFF" stop-opacity="0"/></linearGradient></defs>
     <rect x="0" y="0" width="54" height="36" fill="url(#fadeTopA)"/>
     <rect class="svg-primary" x="0" y="0" width="54" height="1.5" fill="#0A1D37"/>
     <rect class="svg-accent" x="0" y="1.5" width="54" height="0.55" fill="#0E85CC"/>
+  </svg>
+  <svg class="abs card-bg bg-layer bg-industrial" viewBox="0 0 54 85.6" preserveAspectRatio="none" aria-hidden="true">
+    <polygon class="svg-primary" points="23,0 54,0 54,28.5 0,35.2 0,24.8 18.5,21.5" fill="#0A1D37"/>
+    <polygon class="svg-accent" points="0,35.2 54,28.5 54,30 0,36.7" fill="#0E85CC"/>
+    <polygon class="svg-accent" points="23,0 24.2,0 19.5,22.3 0,25.8 0,24.8 18.5,21.5" fill="#0E85CC"/>
+    <rect class="svg-primary" x="0" y="77.8" width="54" height="2.8" fill="#0A1D37"/>
+    <g class="stripe-ind"></g>
+  </svg>
+  <svg class="abs card-bg bg-layer bg-dark" viewBox="0 0 54 85.6" preserveAspectRatio="none" aria-hidden="true">
+    <defs><radialGradient id="darkBgA" cx="50%" cy="32%" r="65%"><stop class="grad-accent" offset="0%" stop-color="#0E85CC" stop-opacity="0.28"/><stop class="grad-primary" offset="100%" stop-color="#0A1D37" stop-opacity="0"/></radialGradient></defs>
+    <rect x="0" y="0" width="54" height="85.6" fill="url(#darkBgA)"/>
+    <rect class="svg-accent" x="0" y="0" width="54" height="1.2" fill="#0E85CC"/>
+  </svg>
+  <svg class="abs card-bg bg-layer bg-wave" viewBox="0 0 54 85.6" preserveAspectRatio="none" aria-hidden="true">
+    <path class="svg-primary" d="M0,0 H54 V26 C38,34 16,22 0,30 Z" fill="#0A1D37" opacity="0.11"/>
+    <path class="svg-accent" d="M0,0 H54 V19 C36,27 18,16 0,23 Z" fill="#0E85CC" opacity="0.16"/>
+    <path class="svg-accent" d="M0,22.5 C18,15.5 36,26.5 54,18.5 V19.8 C36,27.8 18,16.8 0,23.8 Z" fill="#0E85CC"/>
   </svg>
   <div class="abs logo-slot"><img data-brand-logo alt="Logo"></div>
   <div class="abs pring" aria-hidden="true"></div>
@@ -336,9 +401,9 @@ button:disabled { opacity:.6; cursor:progress; }
     </div>
     <img id="photoImg" class="photo-img" alt="Photo du collaborateur" hidden>
   </div>
-  <div class="abs" style="left:3mm;right:3mm;top:55.6mm;text-align:center">
-    <div class="h fit" id="oName" data-max="10.2" data-min="6" style="font-size:10.2pt;font-weight:800;letter-spacing:.3pt;line-height:1.15;white-space:nowrap;text-transform:uppercase;color:var(--navy)">[PRÉNOM NOM]</div>
-    <div class="h fit" id="oPoste" data-max="6" data-min="4.4" style="margin-top:1.1mm;font-size:6pt;font-weight:600;letter-spacing:.4pt;color:#475569;white-space:nowrap;text-transform:uppercase">[FONCTION]</div>
+  <div class="abs id-block" style="left:3mm;right:3mm;top:55.6mm;text-align:center">
+    <div class="h fit card-name" id="oName" data-max="10.2" data-min="6" style="font-size:10.2pt;font-weight:800;letter-spacing:.3pt;line-height:1.15;white-space:nowrap;text-transform:uppercase;color:var(--navy)">[PRÉNOM NOM]</div>
+    <div class="h fit card-poste" id="oPoste" data-max="6" data-min="4.4" style="margin-top:1.1mm;font-size:6pt;font-weight:600;letter-spacing:.4pt;color:#475569;white-space:nowrap;text-transform:uppercase">[FONCTION]</div>
     <div class="h" id="oMat" style="margin-top:1.2mm;font-size:7.8pt;font-weight:800;color:var(--blue);letter-spacing:.5pt;white-space:nowrap">#MAT[000000]</div>
   </div>
   <div class="abs band">
@@ -348,24 +413,30 @@ button:disabled { opacity:.6; cursor:progress; }
 </div></div></div>
 
       <div class="face"><span class="fl">VERSO</span><div class="scaler">
-<div class="card" id="verso">
-  <svg class="abs card-bg" viewBox="0 0 54 85.6" preserveAspectRatio="none" aria-hidden="true">
-    <defs>
-      <linearGradient id="fadeTopV" x1="0" y1="0" x2="0" y2="1">
-        <stop class="grad-accent" offset="0%" stop-color="#0E85CC" stop-opacity="0.14"/>
-        <stop class="grad-primary" offset="50%" stop-color="#0A1D37" stop-opacity="0.03"/>
-        <stop offset="100%" stop-color="#FFFFFF" stop-opacity="0"/>
-      </linearGradient>
-    </defs>
+<div class="card" id="verso" data-tpl="clean">
+  <svg class="abs card-bg bg-layer bg-clean" viewBox="0 0 54 85.6" preserveAspectRatio="none" aria-hidden="true">
+    <defs><linearGradient id="fadeTopV" x1="0" y1="0" x2="0" y2="1"><stop class="grad-accent" offset="0%" stop-color="#0E85CC" stop-opacity="0.14"/><stop class="grad-primary" offset="50%" stop-color="#0A1D37" stop-opacity="0.03"/><stop offset="100%" stop-color="#FFFFFF" stop-opacity="0"/></linearGradient></defs>
     <rect x="0" y="0" width="54" height="34" fill="url(#fadeTopV)"/>
     <rect class="svg-primary" x="0" y="0" width="54" height="1.5" fill="#0A1D37"/>
     <rect class="svg-accent" x="0" y="1.5" width="54" height="0.55" fill="#0E85CC"/>
   </svg>
+  <svg class="abs card-bg bg-layer bg-industrial" viewBox="0 0 54 85.6" preserveAspectRatio="none" aria-hidden="true">
+    <polygon class="svg-primary" points="0,0 20,0 0,14" fill="#0A1D37"/>
+    <polygon class="svg-accent" points="20,0 22,0 0,15.5 0,14" fill="#0E85CC"/>
+    <rect class="svg-primary" x="0" y="77.8" width="54" height="2.8" fill="#0A1D37"/>
+    <g class="stripe-ind"></g>
+  </svg>
+  <svg class="abs card-bg bg-layer bg-dark" viewBox="0 0 54 85.6" preserveAspectRatio="none" aria-hidden="true">
+    <rect class="svg-accent" x="0" y="0" width="54" height="1.2" fill="#0E85CC"/>
+  </svg>
+  <svg class="abs card-bg bg-layer bg-wave" viewBox="0 0 54 85.6" preserveAspectRatio="none" aria-hidden="true">
+    <path class="svg-accent" d="M0,0 H54 V12 C34,19 20,9 0,15 Z" fill="#0E85CC" opacity="0.14"/>
+  </svg>
   <div class="abs logo-slot-verso"><img data-brand-logo alt="Logo"></div>
-  <div class="abs" style="left:5mm;right:5mm;top:35.5mm;text-align:center">
+  <div class="abs card-verso-txt" style="left:5mm;right:5mm;top:35.5mm;text-align:center">
     <div style="margin:0 auto 3.5mm;width:10mm;height:.45mm;background:var(--blue)"></div>
-    <p style="margin:0;font-size:4.9pt;line-height:1.5;color:#334155">Ce badge est personnel et demeure la propriété de <b data-brand-legal></b>.</p>
-    <p style="margin:3mm 0 0;font-size:4.7pt;line-height:1.45;color:#475569">En cas de perte, merci de le rapporter à<br><b data-brand-addr></b><br>ou d'appeler le <b style="color:var(--blue)" data-brand-phone></b>.</p>
+    <p style="margin:0;font-size:4.9pt;line-height:1.5;color:inherit">Ce badge est personnel et demeure la propriété de <b data-brand-legal></b>.</p>
+    <p style="margin:3mm 0 0;font-size:4.7pt;line-height:1.45;color:inherit;opacity:.88">En cas de perte, merci de le rapporter à<br><b data-brand-addr></b><br>ou d'appeler le <b style="color:var(--blue)" data-brand-phone></b>.</p>
   </div>
   <div class="abs footer-clean" data-footer="verso"></div>
 </div></div></div>
@@ -373,22 +444,31 @@ button:disabled { opacity:.6; cursor:progress; }
 
     <div class="stage" id="stageV" hidden>
       <div class="face"><span class="fl" id="vLabel">RECTO</span><div class="scaler">
-<div class="card" id="vrecto">
-  <svg class="abs card-bg" viewBox="0 0 54 85.6" preserveAspectRatio="none" aria-hidden="true">
-    <defs>
-      <linearGradient id="fadeTopVR" x1="0" y1="0" x2="0" y2="1">
-        <stop class="grad-accent" offset="0%" stop-color="#0E85CC" stop-opacity="0.16"/>
-        <stop class="grad-primary" offset="45%" stop-color="#0A1D37" stop-opacity="0.04"/>
-        <stop offset="100%" stop-color="#FFFFFF" stop-opacity="0"/>
-      </linearGradient>
-    </defs>
+<div class="card" id="vrecto" data-tpl="clean">
+  <svg class="abs card-bg bg-layer bg-clean" viewBox="0 0 54 85.6" preserveAspectRatio="none" aria-hidden="true">
+    <defs><linearGradient id="fadeTopVR" x1="0" y1="0" x2="0" y2="1"><stop class="grad-accent" offset="0%" stop-color="#0E85CC" stop-opacity="0.16"/><stop class="grad-primary" offset="45%" stop-color="#0A1D37" stop-opacity="0.04"/><stop offset="100%" stop-color="#FFFFFF" stop-opacity="0"/></linearGradient></defs>
     <rect x="0" y="0" width="54" height="36" fill="url(#fadeTopVR)"/>
     <rect class="svg-primary" x="0" y="0" width="54" height="1.5" fill="#0A1D37"/>
     <rect class="svg-accent" x="0" y="1.5" width="54" height="0.55" fill="#0E85CC"/>
   </svg>
+  <svg class="abs card-bg bg-layer bg-industrial" viewBox="0 0 54 85.6" preserveAspectRatio="none" aria-hidden="true">
+    <polygon class="svg-primary" points="23,0 54,0 54,28.5 0,35.2 0,24.8 18.5,21.5" fill="#0A1D37"/>
+    <polygon class="svg-accent" points="0,35.2 54,28.5 54,30 0,36.7" fill="#0E85CC"/>
+    <polygon class="svg-accent" points="23,0 24.2,0 19.5,22.3 0,25.8 0,24.8 18.5,21.5" fill="#0E85CC"/>
+    <rect class="svg-primary" x="0" y="77.8" width="54" height="2.8" fill="#0A1D37"/>
+    <g class="stripe-ind"></g>
+  </svg>
+  <svg class="abs card-bg bg-layer bg-dark" viewBox="0 0 54 85.6" preserveAspectRatio="none" aria-hidden="true">
+    <rect class="svg-accent" x="0" y="0" width="54" height="1.2" fill="#0E85CC"/>
+  </svg>
+  <svg class="abs card-bg bg-layer bg-wave" viewBox="0 0 54 85.6" preserveAspectRatio="none" aria-hidden="true">
+    <path class="svg-primary" d="M0,0 H54 V26 C38,34 16,22 0,30 Z" fill="#0A1D37" opacity="0.11"/>
+    <path class="svg-accent" d="M0,0 H54 V19 C36,27 18,16 0,23 Z" fill="#0E85CC" opacity="0.16"/>
+    <path class="svg-accent" d="M0,22.5 C18,15.5 36,26.5 54,18.5 V19.8 C36,27.8 18,16.8 0,23.8 Z" fill="#0E85CC"/>
+  </svg>
   <div class="abs logo-slot"><img data-brand-logo alt="Logo"></div>
   <div class="abs pring" aria-hidden="true"></div>
-  <div class="abs" style="left:13.8mm;top:20.5mm;width:26.4mm;height:31.4mm;border-radius:2.2mm;overflow:hidden;background:#fff;display:flex;align-items:center;justify-content:center">
+  <div class="abs vphoto-box" style="left:13.8mm;top:20.5mm;width:26.4mm;height:31.4mm;border-radius:2.2mm;overflow:hidden;background:#fff;display:flex;align-items:center;justify-content:center">
     <svg viewBox="0 0 48 48" style="width:18mm;height:18mm;display:block" fill="none" stroke="var(--navy)" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
       <circle cx="24" cy="15" r="7.5"/>
       <path d="M9 42c0-8.5 6.7-14 15-14s15 5.5 15 14"/>
@@ -396,8 +476,8 @@ button:disabled { opacity:.6; cursor:progress; }
       <path d="M30 34.3h4M30 36.3h2.5" stroke="var(--navy)" stroke-width="1.5"/>
     </svg>
   </div>
-  <div class="abs" style="left:3mm;right:3mm;top:56.2mm;text-align:center">
-    <div class="h" style="font-size:16.5pt;font-weight:800;letter-spacing:2.2pt;line-height:1;color:var(--navy)">VISITEUR</div>
+  <div class="abs id-block" style="left:3mm;right:3mm;top:56.2mm;text-align:center">
+    <div class="h card-name" style="font-size:16.5pt;font-weight:800;letter-spacing:2.2pt;line-height:1;color:var(--navy)">VISITEUR</div>
     <div class="h vnum" style="margin-top:2.2mm;font-size:8.5pt;font-weight:800;color:var(--blue);letter-spacing:.6pt">N° 01</div>
   </div>
   <div class="abs band-v">
@@ -407,24 +487,30 @@ button:disabled { opacity:.6; cursor:progress; }
 </div></div></div>
 
       <div class="face"><span class="fl">VERSO</span><div class="scaler">
-<div class="card" id="vverso">
-  <svg class="abs card-bg" viewBox="0 0 54 85.6" preserveAspectRatio="none" aria-hidden="true">
-    <defs>
-      <linearGradient id="fadeTopVV" x1="0" y1="0" x2="0" y2="1">
-        <stop class="grad-accent" offset="0%" stop-color="#0E85CC" stop-opacity="0.14"/>
-        <stop class="grad-primary" offset="50%" stop-color="#0A1D37" stop-opacity="0.03"/>
-        <stop offset="100%" stop-color="#FFFFFF" stop-opacity="0"/>
-      </linearGradient>
-    </defs>
+<div class="card" id="vverso" data-tpl="clean">
+  <svg class="abs card-bg bg-layer bg-clean" viewBox="0 0 54 85.6" preserveAspectRatio="none" aria-hidden="true">
+    <defs><linearGradient id="fadeTopVV" x1="0" y1="0" x2="0" y2="1"><stop class="grad-accent" offset="0%" stop-color="#0E85CC" stop-opacity="0.14"/><stop class="grad-primary" offset="50%" stop-color="#0A1D37" stop-opacity="0.03"/><stop offset="100%" stop-color="#FFFFFF" stop-opacity="0"/></linearGradient></defs>
     <rect x="0" y="0" width="54" height="34" fill="url(#fadeTopVV)"/>
     <rect class="svg-primary" x="0" y="0" width="54" height="1.5" fill="#0A1D37"/>
     <rect class="svg-accent" x="0" y="1.5" width="54" height="0.55" fill="#0E85CC"/>
   </svg>
+  <svg class="abs card-bg bg-layer bg-industrial" viewBox="0 0 54 85.6" preserveAspectRatio="none" aria-hidden="true">
+    <polygon class="svg-primary" points="0,0 20,0 0,14" fill="#0A1D37"/>
+    <polygon class="svg-accent" points="20,0 22,0 0,15.5 0,14" fill="#0E85CC"/>
+    <rect class="svg-primary" x="0" y="77.8" width="54" height="2.8" fill="#0A1D37"/>
+    <g class="stripe-ind"></g>
+  </svg>
+  <svg class="abs card-bg bg-layer bg-dark" viewBox="0 0 54 85.6" preserveAspectRatio="none" aria-hidden="true">
+    <rect class="svg-accent" x="0" y="0" width="54" height="1.2" fill="#0E85CC"/>
+  </svg>
+  <svg class="abs card-bg bg-layer bg-wave" viewBox="0 0 54 85.6" preserveAspectRatio="none" aria-hidden="true">
+    <path class="svg-accent" d="M0,0 H54 V12 C34,19 20,9 0,15 Z" fill="#0E85CC" opacity="0.14"/>
+  </svg>
   <div class="abs logo-slot-verso"><img data-brand-logo alt="Logo"></div>
-  <div class="abs" style="left:5mm;right:5mm;top:35.5mm;text-align:center">
+  <div class="abs card-verso-txt" style="left:5mm;right:5mm;top:35.5mm;text-align:center">
     <div style="margin:0 auto 3.5mm;width:10mm;height:.45mm;background:var(--blue)"></div>
-    <p style="margin:0;font-size:4.9pt;line-height:1.5;color:#334155">Ce badge temporaire demeure la propriété de <b data-brand-legal></b>. Merci de le restituer à l'accueil en fin de visite.</p>
-    <p style="margin:3mm 0 0;font-size:4.7pt;line-height:1.45;color:#475569"><b data-brand-addr></b><br><b style="color:var(--blue)" data-brand-phone></b></p>
+    <p style="margin:0;font-size:4.9pt;line-height:1.5;color:inherit">Ce badge temporaire demeure la propriété de <b data-brand-legal></b>. Merci de le restituer à l'accueil en fin de visite.</p>
+    <p style="margin:3mm 0 0;font-size:4.7pt;line-height:1.45;color:inherit;opacity:.88"><b data-brand-addr></b><br><b style="color:var(--blue)" data-brand-phone></b></p>
   </div>
   <div class="abs footer-clean" data-footer="verso"></div>
 </div></div></div>
@@ -899,9 +985,15 @@ function(t){t.__bidiEngine__=t.prototype.__bidiEngine__=function(t){var r,n,i,a,
     document.querySelectorAll('.grad-accent').forEach(function (el) { el.setAttribute('stop-color', brand.accent); });
     document.querySelectorAll('.strap-txt').forEach(function (el) { el.textContent = (brand.name || 'ENTREPRISE').toUpperCase(); });
 
-    var logoSrc = brand.logoData || brand.logoUrl || defaultLogoSvg(brand.name, brand.primary, brand.accent);
-    $('headLogo').src = logoSrc;
+    var logoSrc = brand.logoData || brand.logoUrl || defaultLogoSvg(brand.name, currentTpl === 'dark' ? '#ffffff' : brand.primary, brand.accent);
+    $('headLogo').src = brand.logoData || brand.logoUrl || defaultLogoSvg(brand.name, brand.primary, brand.accent);
     document.querySelectorAll('img[data-brand-logo]').forEach(function (el) { el.src = logoSrc; });
+
+    var sh = '';
+    for (var sx = -2; sx < 56; sx += 3.2) {
+      sh += '<polygon points="' + sx.toFixed(1) + ',80.6 ' + (sx + 1.5).toFixed(1) + ',80.6 ' + (sx + 2.5).toFixed(1) + ',77.8 ' + (sx + 1.0).toFixed(1) + ',77.8" fill="' + brand.accent + '"/>';
+    }
+    document.querySelectorAll('.stripe-ind').forEach(function (g) { g.innerHTML = sh; });
 
     document.querySelectorAll('[data-brand-legal]').forEach(function (el) { el.textContent = brand.legal || brand.name || 'Votre Entreprise'; });
     document.querySelectorAll('[data-brand-addr]').forEach(function (el) { el.textContent = brand.addr || ''; });
@@ -1188,6 +1280,18 @@ function(t){t.__bidiEngine__=t.prototype.__bidiEngine__=function(t){var r,n,i,a,
     st.x = 0; st.y = 0; st.z = 1; $('iZoom').value = 100;
     $('sliders').classList.remove('on'); $('dropTxt').textContent = 'Choisir une photo ou la glisser ici';
     $('status').textContent = ''; render(); $('iPrenom').focus();
+  });
+
+  var currentTpl = 'clean';
+  document.querySelectorAll('[data-set-tpl]').forEach(function (btn) {
+    btn.addEventListener('click', function () {
+      currentTpl = btn.dataset.setTpl;
+      document.querySelectorAll('[data-set-tpl]').forEach(function (b) { b.setAttribute('aria-pressed', b === btn); });
+      document.querySelectorAll('.card').forEach(function (c) { c.setAttribute('data-tpl', currentTpl); });
+      applyBrand();
+      if (!img.hidden) { st.base = Math.max((box.clientWidth || 100) / img.naturalWidth, (box.clientHeight || 100) / img.naturalHeight); clamp(); place(); }
+      render();
+    });
   });
 
   fillBrandInputs();

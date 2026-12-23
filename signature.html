@@ -37,6 +37,10 @@
   .color-pair label { display:flex; align-items:center; gap:6px; margin:0; }
   .color-pair input[type=color] { width:36px; height:32px; padding:2px; cursor:pointer; }
   .hint { font-size:11.5px; color:var(--muted); margin-top:3px; }
+  .tpl-picker { display:grid; grid-template-columns:repeat(3,1fr); gap:8px; margin-bottom:16px; }
+  .tpl-btn { padding:8px 10px; border-radius:9px; border:1.5px solid var(--line); background:#fff; color:var(--navy); font-size:12.5px; font-weight:700; display:flex; align-items:center; justify-content:center; gap:8px; }
+  .tpl-btn:hover { border-color:var(--blue); }
+  .tpl-btn[aria-pressed=true] { border-color:var(--blue); background:#EFF6FB; box-shadow:0 0 0 2px rgba(14,133,204,.16); }
   .actions { display:flex; gap:10px; flex-wrap:wrap; margin-top:16px; }
   button, .mini-btn { padding:10px 18px; font-size:14px; font-weight:600; border-radius:8px; border:1px solid var(--blue); cursor:pointer; font-family:inherit; display:inline-flex; align-items:center; justify-content:center; }
   .mini-btn { padding:6px 12px; font-size:12px; border-color:#C3CEDA; background:#fff; color:var(--navy); }
@@ -98,6 +102,13 @@
         </div>
       </div>
     </details>
+
+    <h2>Style de la signature</h2>
+    <div class="tpl-picker" role="group" aria-label="Style de la signature">
+      <button type="button" class="tpl-btn" data-set-tpl="classic" aria-pressed="true">Classique Pro</button>
+      <button type="button" class="tpl-btn" data-set-tpl="compact" aria-pressed="false">Compact Moderne</button>
+      <button type="button" class="tpl-btn" data-set-tpl="banner" aria-pressed="false">Bandeau Corporate</button>
+    </div>
 
     <div class="grid">
       <div>
@@ -203,6 +214,7 @@
     $('headLogo').src = brand.logoData || brand.logoUrl || defaultLogoSvg(brand.name, brand.primary, brand.accent);
   }
 
+  var currentTpl = 'classic';
   function build() {
     var pCol = brand.primary || '#0A1D37';
     var aCol = brand.accent || '#0E85CC';
@@ -244,6 +256,33 @@
       return '<tr><td style="font-family:\'Segoe UI\',Arial,sans-serif;font-size:11.5px;line-height:17px;color:#475569;white-space:nowrap;"><span style="color:' + aCol + ';font-weight:bold;">&#10003;</span>&nbsp;' + esc(a) + '</td></tr>';
     }).join('');
 
+    if (currentTpl === 'compact') {
+      return '<table cellpadding="0" cellspacing="0" border="0" role="presentation" width="560" style="border-collapse:collapse;width:560px;background-color:#ffffff;">' +
+        '<tr><td style="padding:10px;">' +
+        '<table cellpadding="0" cellspacing="0" border="0" role="presentation" width="540" style="border-collapse:collapse;"><tr>' +
+        '<td width="150" valign="middle" align="center" style="width:150px;padding:0 16px 0 0;border-right:3px solid ' + aCol + ';"><a href="' + esc(brand.web ? webHref(brand.web) : '#') + '" target="_blank" style="text-decoration:none;"><img src="' + logoSrc + '" width="130" alt="' + esc(brand.name) + '" style="display:block;border:0;width:130px;max-height:60px;object-fit:contain;"></a></td>' +
+        '<td valign="middle" style="padding:0 0 0 18px;"><table cellpadding="0" cellspacing="0" border="0" role="presentation" width="100%" style="border-collapse:collapse;">' +
+        '<tr><td style="font-family:\'Segoe UI\',Arial,sans-serif;font-size:18px;line-height:22px;color:' + pCol + ';font-weight:bold;">' + esc(fullName) + '</td></tr>' +
+        '<tr><td style="font-family:\'Segoe UI\',Arial,sans-serif;font-size:13px;line-height:17px;color:' + aCol + ';font-weight:600;padding-bottom:8px;">' + esc(title) + ' &nbsp;<span style="color:#cbd5e1;">|</span>&nbsp; <span style="color:' + pCol + ';">' + esc(brand.name) + '</span></td></tr>' +
+        phoneRow + emailRow + webRow + addrRow +
+        '</table></td></tr></table></td></tr></table>';
+    }
+
+    if (currentTpl === 'banner') {
+      return '<table cellpadding="0" cellspacing="0" border="0" role="presentation" width="620" style="border-collapse:collapse;width:620px;background-color:#ffffff;border:1px solid #e2e8f0;">' +
+        '<tr><td style="background-color:' + pCol + ';padding:12px 18px;border-bottom:3px solid ' + aCol + ';"><table cellpadding="0" cellspacing="0" border="0" role="presentation" width="100%" style="border-collapse:collapse;"><tr>' +
+        '<td valign="middle"><div style="font-family:\'Segoe UI\',Arial,sans-serif;font-size:19px;line-height:23px;color:#ffffff;font-weight:bold;">' + esc(fullName) + '</div>' +
+        '<div style="font-family:\'Segoe UI\',Arial,sans-serif;font-size:13px;line-height:17px;color:#cbd5e1;font-weight:600;padding-top:2px;">' + esc(title) + '</div></td>' +
+        '<td align="right" valign="middle" style="font-family:\'Segoe UI\',Arial,sans-serif;font-size:12px;color:#ffffff;font-weight:bold;letter-spacing:1px;text-transform:uppercase;">' + esc(brand.name) + '</td>' +
+        '</tr></table></td></tr>' +
+        '<tr><td style="padding:14px 18px;"><table cellpadding="0" cellspacing="0" border="0" role="presentation" width="100%" style="border-collapse:collapse;"><tr>' +
+        '<td valign="top" width="380"><table cellpadding="0" cellspacing="0" border="0" role="presentation" width="100%" style="border-collapse:collapse;">' + phoneRow + emailRow + webRow + addrRow + '</table></td>' +
+        '<td valign="middle" align="right"><a href="' + esc(brand.web ? webHref(brand.web) : '#') + '" target="_blank" style="text-decoration:none;"><img src="' + logoSrc + '" width="145" alt="' + esc(brand.name) + '" style="display:block;border:0;width:145px;max-height:54px;object-fit:contain;"></a></td>' +
+        '</tr></table></td></tr>' +
+        (acts.length ? '<tr><td style="background-color:#f8fafc;border-top:1px solid #e2e8f0;padding:8px 18px;font-family:\'Segoe UI\',Arial,sans-serif;font-size:11px;color:#475569;text-align:center;">' + acts.map(esc).join(' &nbsp;<span style="color:' + aCol + ';font-weight:bold;">&bull;</span>&nbsp; ') + '</td></tr>' : '') +
+        '</table>';
+    }
+
     return '<table cellpadding="0" cellspacing="0" border="0" role="presentation" width="650" style="border-collapse:collapse;width:650px;background-color:#ffffff;">' +
       '<tr><td style="padding:12px 10px 10px 10px;"><table cellpadding="0" cellspacing="0" border="0" role="presentation" width="630" style="border-collapse:collapse;"><tr>' +
       '<td valign="top" width="355" style="width:355px;padding:0 16px 0 0;border-right:2px solid #e2e8f0;"><table cellpadding="0" cellspacing="0" border="0" role="presentation" width="100%" style="border-collapse:collapse;">' +
@@ -262,6 +301,14 @@
       '<tr><td style="font-family:\'Segoe UI\',Arial,sans-serif;font-size:8.5px;line-height:12px;color:#94a3b8;padding:0 14px 8px 14px;">Ce message et ses pièces jointes sont confidentiels. Si vous n\'êtes pas le destinataire, merci de le supprimer.</td></tr>' +
       '</table></td></tr></table>';
   }
+
+  document.querySelectorAll('[data-set-tpl]').forEach(function (btn) {
+    btn.addEventListener('click', function () {
+      currentTpl = btn.dataset.setTpl;
+      document.querySelectorAll('[data-set-tpl]').forEach(function (b) { b.setAttribute('aria-pressed', b === btn); });
+      render();
+    });
+  });
 
   function render() { applyTheme(); $('preview').innerHTML = build(); }
 
