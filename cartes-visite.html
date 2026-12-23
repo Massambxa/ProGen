@@ -55,6 +55,9 @@ details.brand-cfg[open] summary::after { transform:rotate(180deg); }
 .tpl-btn:hover { border-color:var(--blue); }
 .tpl-btn[aria-pressed=true] { border-color:var(--blue); background:#EFF6FB; box-shadow:0 0 0 2px rgba(14,133,204,.16); }
 .tpl-thumb { width:100%; height:24px; border-radius:5px; overflow:hidden; border:1px solid rgba(15,23,42,.12); }
+.color-grid { display:grid; grid-template-columns:1fr 1fr; gap:8px 12px; }
+.color-grid label { display:flex; align-items:center; justify-content:space-between; gap:6px; margin:0; font-size:12px; font-weight:600; color:#334155; background:#fff; border:1px solid var(--line); border-radius:8px; padding:5px 8px; }
+.color-grid input[type=color] { width:28px; height:24px; border:0; padding:0; background:transparent; cursor:pointer; }
 #printArea { display:none; }
 .panel h2 { margin:0 0 14px; font:800 12.5px 'Montserrat',sans-serif; letter-spacing:1.4px; text-transform:uppercase; color:var(--muted); }
 .row { display:flex; gap:10px; } .row > * { flex:1; min-width:0; }
@@ -124,7 +127,8 @@ button:disabled { opacity:.6; cursor:progress; }
 @media (max-width:760px) { .scaler { --k:1.0; } .cv3d-body { --k3:0.82; } .stage3d { height:300px; } main { padding:16px; } header.app .sep { display:none; } }
 
 /* ---------- carte de visite (85 × 55 mm) ---------- */
-.bcard { width:85mm; height:55mm; position:relative; overflow:hidden; background:#fff; color:var(--ink); font-family:'Inter',sans-serif; }
+.bcard { width:85mm; height:55mm; position:relative; overflow:hidden; background:var(--recto-bg,#fff); color:var(--ink); font-family:'Inter',sans-serif; }
+.bcard.bcard-verso { background:var(--verso-bg,#fff); }
 .abs { position:absolute; }
 .h { font-family:'Montserrat',sans-serif; }
 .stripe-cv { left:0; bottom:0; width:85mm; height:4.5mm; display:block; }
@@ -138,7 +142,7 @@ button:disabled { opacity:.6; cursor:progress; }
 .cv-metiers .dot { color:var(--blue); font-weight:800; padding:0 .6mm; }
 
 .cv-left { left:6.4mm; top:7.2mm; width:47.5mm; }
-.cv-title { font-size:13.2pt; font-weight:800; letter-spacing:-.2pt; line-height:1.08; color:var(--navy); text-transform:uppercase; white-space:nowrap; }
+.cv-title { font-size:13.2pt; font-weight:800; letter-spacing:-.2pt; line-height:1.08; color:var(--title-color,var(--navy)); text-transform:uppercase; white-space:nowrap; }
 .cv-sub { margin-top:1.2mm; font-size:5.1pt; font-weight:700; letter-spacing:1.3pt; color:var(--blue); text-transform:uppercase; white-space:nowrap; }
 .cv-rule { width:8.6mm; height:.7mm; background:var(--blue); margin:2.4mm 0 3mm; }
 .cv-list { display:flex; flex-direction:column; gap:1.75mm; }
@@ -146,8 +150,8 @@ button:disabled { opacity:.6; cursor:progress; }
 .cv-item[hidden] { display:none; }
 .cv-ico { width:3.6mm; height:3.6mm; background:var(--navy); display:flex; align-items:center; justify-content:center; flex:none; }
 .cv-ico svg { width:2.2mm; height:2.2mm; display:block; }
-.cv-txt { font-size:6.5pt; font-weight:500; color:#1E293B; line-height:1.15; white-space:nowrap; }
-.cv-txt.tel { font-family:'Montserrat',sans-serif; font-size:8pt; font-weight:700; color:var(--navy); letter-spacing:.2pt; }
+.cv-txt { font-size:6.5pt; font-weight:500; color:var(--text-color,#1E293B); line-height:1.15; white-space:nowrap; }
+.cv-txt.tel { font-family:'Montserrat',sans-serif; font-size:8pt; font-weight:700; color:var(--text-color,var(--navy)); letter-spacing:.2pt; }
 
 /* ---- Variantes de design des cartes de visite ---- */
 .bcard .bg-layer { display:none; }
@@ -165,11 +169,7 @@ button:disabled { opacity:.6; cursor:progress; }
 .bcard[data-tpl="minimal"] .cv-ico svg { stroke:var(--navy); }
 
 /* Full Dark Premium */
-.bcard[data-tpl="dark"] { background:var(--navy); color:#fff; }
 .bcard[data-tpl="dark"] .stripe-cv { display:none; }
-.bcard[data-tpl="dark"] .cv-title { color:#fff; }
-.bcard[data-tpl="dark"] .cv-txt { color:#CBD5E1; }
-.bcard[data-tpl="dark"] .cv-txt.tel { color:#fff; }
 .bcard[data-tpl="dark"] .cv-ico { background:var(--blue); border-radius:.7mm; }
 .bcard[data-tpl="dark"] .logo-verso-slot { left:59.5mm; top:16mm; width:21mm; height:21mm; }
 
@@ -180,7 +180,7 @@ button:disabled { opacity:.6; cursor:progress; }
 .bcard[data-tpl="split"] .cv-metiers { left:25mm; right:4mm; top:38.2mm; }
 .bcard[data-tpl="split"] .logo-verso-slot { left:62mm; top:3.2mm; width:19mm; height:11mm; }
 .bcard[data-tpl="split"] .cv-left { left:6.5mm; top:4mm; width:53mm; }
-.bcard[data-tpl="split"] .cv-title { color:#fff; font-size:11.5pt; }
+.bcard[data-tpl="split"] .cv-title { font-size:11.5pt; }
 .bcard[data-tpl="split"] .cv-sub { color:#93D5FA; margin-top:.8mm; }
 .bcard[data-tpl="split"] .cv-rule { display:none; }
 .bcard[data-tpl="split"] .cv-list { margin-top:7.2mm; gap:2mm; }
@@ -249,6 +249,23 @@ button:disabled { opacity:.6; cursor:progress; }
         <span class="tpl-thumb" style="background:linear-gradient(180deg,var(--navy) 36%, var(--blue) 42%, #fff 43%)"></span>Split
       </button>
     </div>
+
+    <details class="brand-cfg" style="margin-bottom:16px">
+      <summary>Couleurs de ce design (Recto, Verso, Titres)</summary>
+      <div class="brand-cfg-body">
+        <div class="color-grid">
+          <label>Principale <input type="color" id="dPrimary"></label>
+          <label>Accent <input type="color" id="dAccent"></label>
+          <label>Fond Recto <input type="color" id="dRectoBg"></label>
+          <label>Fond Verso <input type="color" id="dVersoBg"></label>
+          <label>Titres <input type="color" id="dTitleCol"></label>
+          <label>Textes <input type="color" id="dTextCol"></label>
+        </div>
+        <div style="margin-top:9px;text-align:right">
+          <button type="button" class="mini-btn" id="dResetCol">Réinitialiser ce design</button>
+        </div>
+      </div>
+    </details>
 
     <h2>Informations de la carte</h2>
     <div class="field">
@@ -333,54 +350,54 @@ button:disabled { opacity:.6; cursor:progress; }
       <div class="face"><span class="fl">RECTO</span><div class="scaler">
 <div class="bcard" id="recto" data-tpl="industrial">
   <svg class="abs bg-layer bg-industrial" style="left:0;top:0;width:85mm;height:55mm" viewBox="0 0 85 55" preserveAspectRatio="none" aria-hidden="true">
-    <defs><radialGradient id="bgDarkR" cx="50%" cy="44%" r="58%"><stop class="g-center" offset="0%" stop-color="#0E3E68"/><stop class="g-edge" offset="100%" stop-color="#0A1D37"/></radialGradient></defs>
+    <defs><radialGradient id="bgDarkR" cx="50%" cy="44%" r="58%"><stop class="g-center-r" offset="0%" stop-color="#0E3E68"/><stop class="g-edge-r" offset="100%" stop-color="#0A1D37"/></radialGradient></defs>
     <rect x="0" y="0" width="85" height="50.5" fill="url(#bgDarkR)"/>
   </svg>
   <svg class="abs bg-layer bg-minimal" style="left:0;top:0;width:85mm;height:55mm" viewBox="0 0 85 55" preserveAspectRatio="none" aria-hidden="true">
-    <rect x="0" y="0" width="85" height="55" fill="#FFFFFF"/>
+    <rect class="svg-recto-bg" x="0" y="0" width="85" height="55" fill="#FFFFFF"/>
     <rect class="svg-accent-stroke" x="3.2" y="3.2" width="78.6" height="48.6" fill="none" stroke="#0E85CC" stroke-width=".35" opacity=".55"/>
     <rect class="svg-primary" x="0" y="0" width="85" height="1.2" fill="#0A1D37"/>
     <rect class="svg-primary" x="0" y="53.8" width="85" height="1.2" fill="#0A1D37"/>
   </svg>
   <svg class="abs bg-layer bg-dark" style="left:0;top:0;width:85mm;height:55mm" viewBox="0 0 85 55" preserveAspectRatio="none" aria-hidden="true">
-    <defs><radialGradient id="bgDarkFullR" cx="50%" cy="46%" r="62%"><stop class="g-center" offset="0%" stop-color="#0E3E68"/><stop class="g-edge" offset="100%" stop-color="#0A1D37"/></radialGradient></defs>
+    <defs><radialGradient id="bgDarkFullR" cx="50%" cy="46%" r="62%"><stop class="g-center-r" offset="0%" stop-color="#0E3E68"/><stop class="g-edge-r" offset="100%" stop-color="#0A1D37"/></radialGradient></defs>
     <rect x="0" y="0" width="85" height="55" fill="url(#bgDarkFullR)"/>
     <rect class="svg-accent-stroke" x="3" y="3" width="79" height="49" fill="none" stroke="#0E85CC" stroke-width=".3" opacity=".5"/>
   </svg>
   <svg class="abs bg-layer bg-split" style="left:0;top:0;width:85mm;height:55mm" viewBox="0 0 85 55" preserveAspectRatio="none" aria-hidden="true">
-    <rect class="svg-primary" x="0" y="0" width="85" height="55" fill="#0A1D37"/>
+    <rect class="svg-recto-bg" x="0" y="0" width="85" height="55" fill="#0A1D37"/>
     <polygon class="svg-accent" points="0,0 24,0 17,55 0,55" fill="#0E85CC"/>
     <polygon points="24,0 25.4,0 18.4,55 17,55" fill="#FFFFFF" opacity=".25"/>
   </svg>
-  <div class="abs logo-recto-slot"><img data-card-logo alt="Logo"></div>
+  <div class="abs logo-recto-slot"><img data-card-logo="r" alt="Logo"></div>
   <div class="abs cv-recto-rule" style="left:36mm;top:34.6mm;width:13mm;height:.5mm;background:var(--blue)"></div>
   <div class="abs cv-metiers" id="oMetiers" data-max="4.45" data-min="3.2"></div>
   <svg class="abs stripe-cv" data-stripe="1" viewBox="0 0 85 4.5" preserveAspectRatio="none" aria-hidden="true"></svg>
 </div></div></div>
 
       <div class="face"><span class="fl">VERSO</span><div class="scaler">
-<div class="bcard" id="verso" data-tpl="industrial">
+<div class="bcard bcard-verso" id="verso" data-tpl="industrial">
   <svg class="abs bg-layer bg-industrial" style="left:0;top:0;width:85mm;height:55mm" viewBox="0 0 85 55" preserveAspectRatio="none" aria-hidden="true">
-    <defs><radialGradient id="bgDarkPanel" cx="85%" cy="46%" r="48%"><stop class="g-center" offset="0%" stop-color="#0E3E68"/><stop class="g-edge" offset="100%" stop-color="#0A1D37"/></radialGradient></defs>
+    <defs><radialGradient id="bgDarkPanel" cx="85%" cy="46%" r="48%"><stop class="g-center-p" offset="0%" stop-color="#0E3E68"/><stop class="g-edge-p" offset="100%" stop-color="#0A1D37"/></radialGradient></defs>
     <polygon points="61.6,0 85,0 85,50.5 53.9,50.5" fill="url(#bgDarkPanel)"/>
   </svg>
   <svg class="abs bg-layer bg-minimal" style="left:0;top:0;width:85mm;height:55mm" viewBox="0 0 85 55" preserveAspectRatio="none" aria-hidden="true">
-    <rect x="0" y="0" width="85" height="55" fill="#FFFFFF"/>
+    <rect class="svg-verso-bg" x="0" y="0" width="85" height="55" fill="#FFFFFF"/>
     <rect class="svg-accent" x="0" y="0" width="2.2" height="55" fill="#0E85CC"/>
     <line x1="56.5" y1="8" x2="56.5" y2="47" stroke="#E2E8F0" stroke-width=".35"/>
   </svg>
   <svg class="abs bg-layer bg-dark" style="left:0;top:0;width:85mm;height:55mm" viewBox="0 0 85 55" preserveAspectRatio="none" aria-hidden="true">
-    <defs><radialGradient id="bgDarkFullV" cx="75%" cy="48%" r="68%"><stop class="g-center" offset="0%" stop-color="#0E3E68"/><stop class="g-edge" offset="100%" stop-color="#0A1D37"/></radialGradient></defs>
+    <defs><radialGradient id="bgDarkFullV" cx="75%" cy="48%" r="68%"><stop class="g-center-v" offset="0%" stop-color="#0E3E68"/><stop class="g-edge-v" offset="100%" stop-color="#0A1D37"/></radialGradient></defs>
     <rect x="0" y="0" width="85" height="55" fill="url(#bgDarkFullV)"/>
     <rect class="svg-accent" x="0" y="53.6" width="85" height="1.4" fill="#0E85CC"/>
     <line x1="56.5" y1="8" x2="56.5" y2="47" stroke="#FFFFFF" stroke-width=".25" opacity=".2"/>
   </svg>
   <svg class="abs bg-layer bg-split" style="left:0;top:0;width:85mm;height:55mm" viewBox="0 0 85 55" preserveAspectRatio="none" aria-hidden="true">
-    <rect x="0" y="0" width="85" height="55" fill="#FFFFFF"/>
+    <rect class="svg-verso-bg" x="0" y="0" width="85" height="55" fill="#FFFFFF"/>
     <rect class="svg-primary" x="0" y="0" width="85" height="17" fill="#0A1D37"/>
     <rect class="svg-accent" x="0" y="17" width="85" height="1.2" fill="#0E85CC"/>
   </svg>
-  <div class="abs logo-verso-slot"><img data-card-logo alt="Logo"></div>
+  <div class="abs logo-verso-slot"><img data-card-logo="v" alt="Logo"></div>
   <div class="abs cv-left">
     <div class="h cv-title" id="oTitle" data-max="13.2" data-min="7.5"></div>
     <div class="h cv-sub" id="oSub" data-max="5.1" data-min="3.5"></div>
@@ -874,45 +891,95 @@ function(t){t.__bidiEngine__=t.prototype.__bidiEngine__=function(t){var r,n,i,a,
     return '#' + ((1 << 24) + (r << 16) + (g << 8) + b).toString(16).slice(1);
   }
 
-  function buildStripes() {
-    var html = '<rect width="85" height="4.5" fill="' + brand.primary + '"/>';
+  function buildStripes(pCol, aCol) {
+    var html = '<rect width="85" height="4.5" fill="' + pCol + '"/>';
     for (var x = -4; x < 90; x += 4.25) {
-      html += '<polygon points="' + x.toFixed(2) + ',4.5 ' + (x + 2.05).toFixed(2) + ',4.5 ' + (x + 4.35).toFixed(2) + ',0 ' + (x + 2.3).toFixed(2) + ',0" fill="' + brand.accent + '"/>';
+      html += '<polygon points="' + x.toFixed(2) + ',4.5 ' + (x + 2.05).toFixed(2) + ',4.5 ' + (x + 4.35).toFixed(2) + ',0 ' + (x + 2.3).toFixed(2) + ',0" fill="' + aCol + '"/>';
     }
     document.querySelectorAll('svg[data-stripe]').forEach(function (svg) { svg.innerHTML = html; });
   }
 
   var currentTpl = 'industrial';
+  var TPL_KEY = 'brandkit_card_tplcolors_v1';
+  var tplColors = {};
+  try { tplColors = JSON.parse(localStorage.getItem(TPL_KEY) || '{}'); } catch (e) { tplColors = {}; }
+
+  function defaultTplColors(tpl) {
+    if (tpl === 'minimal') return { primary: brand.primary, accent: brand.accent, rectoBg: '#FFFFFF', versoBg: '#FFFFFF', titleColor: brand.primary, textColor: '#1E293B' };
+    if (tpl === 'dark')    return { primary: brand.primary, accent: brand.accent, rectoBg: brand.primary, versoBg: brand.primary, titleColor: '#FFFFFF', textColor: '#CBD5E1' };
+    if (tpl === 'split')   return { primary: brand.primary, accent: brand.accent, rectoBg: brand.primary, versoBg: '#FFFFFF', titleColor: '#FFFFFF', textColor: '#1E293B' };
+    return { primary: brand.primary, accent: brand.accent, rectoBg: brand.primary, versoBg: '#FFFFFF', titleColor: brand.primary, textColor: '#1E293B' };
+  }
+  function getTplColors(tpl) { return Object.assign(defaultTplColors(tpl), tplColors[tpl] || {}); }
+  function fillColorInputs() {
+    var c = getTplColors(currentTpl);
+    $('dPrimary').value = c.primary; $('dAccent').value = c.accent;
+    $('dRectoBg').value = c.rectoBg; $('dVersoBg').value = c.versoBg;
+    $('dTitleCol').value = c.titleColor; $('dTextCol').value = c.textColor;
+  }
+  function isDarkHex(hex) {
+    var n = parseInt((hex || '#ffffff').replace('#',''), 16);
+    return (0.299 * ((n >> 16) & 255) + 0.587 * ((n >> 8) & 255) + 0.114 * (n & 255)) < 128;
+  }
+
   function applyBrand() {
-    document.documentElement.style.setProperty('--navy', brand.primary);
-    document.documentElement.style.setProperty('--ink', brand.primary);
-    document.documentElement.style.setProperty('--blue', brand.accent);
-    var centerCol = lightenHex(brand.primary, 28);
-    document.querySelectorAll('.g-center').forEach(function (el) { el.setAttribute('stop-color', centerCol); });
-    document.querySelectorAll('.g-edge').forEach(function (el) { el.setAttribute('stop-color', brand.primary); });
-    document.querySelectorAll('.svg-primary').forEach(function (el) { el.setAttribute('fill', brand.primary); });
-    document.querySelectorAll('.svg-accent').forEach(function (el) { el.setAttribute('fill', brand.accent); });
-    document.querySelectorAll('.svg-accent-stroke').forEach(function (el) { el.setAttribute('stroke', brand.accent); });
-    buildStripes();
+    var c = getTplColors(currentTpl);
+    document.documentElement.style.setProperty('--navy', c.primary);
+    document.documentElement.style.setProperty('--ink', c.primary);
+    document.documentElement.style.setProperty('--blue', c.accent);
+    document.documentElement.style.setProperty('--recto-bg', c.rectoBg);
+    document.documentElement.style.setProperty('--verso-bg', c.versoBg);
+    document.documentElement.style.setProperty('--title-color', c.titleColor);
+    document.documentElement.style.setProperty('--text-color', c.textColor);
+
+    document.querySelectorAll('.g-center-r').forEach(function (el) { el.setAttribute('stop-color', lightenHex(c.rectoBg, 28)); });
+    document.querySelectorAll('.g-edge-r').forEach(function (el) { el.setAttribute('stop-color', c.rectoBg); });
+    document.querySelectorAll('.g-center-v').forEach(function (el) { el.setAttribute('stop-color', lightenHex(c.versoBg, 28)); });
+    document.querySelectorAll('.g-edge-v').forEach(function (el) { el.setAttribute('stop-color', c.versoBg); });
+    document.querySelectorAll('.g-center-p').forEach(function (el) { el.setAttribute('stop-color', lightenHex(c.primary, 28)); });
+    document.querySelectorAll('.g-edge-p').forEach(function (el) { el.setAttribute('stop-color', c.primary); });
+    document.querySelectorAll('.svg-primary').forEach(function (el) { el.setAttribute('fill', c.primary); });
+    document.querySelectorAll('.svg-accent').forEach(function (el) { el.setAttribute('fill', c.accent); });
+    document.querySelectorAll('.svg-accent-stroke').forEach(function (el) { el.setAttribute('stroke', c.accent); });
+    document.querySelectorAll('.svg-recto-bg').forEach(function (el) { el.setAttribute('fill', c.rectoBg); });
+    document.querySelectorAll('.svg-verso-bg').forEach(function (el) { el.setAttribute('fill', c.versoBg); });
+    buildStripes(c.primary, c.accent);
 
     var customLogo = brand.logoData || brand.logoUrl;
-    var isLightCard = (currentTpl === 'minimal');
     $('headLogo').src = customLogo || defaultLogoSvg(brand.name, brand.primary, brand.accent);
-    var cardLogoSrc = customLogo || defaultLogoSvg(brand.name, isLightCard ? brand.primary : '#ffffff', brand.accent);
-    var invert = customLogo && !isLightCard && $('cInvertLogo').checked;
-    document.querySelectorAll('img[data-card-logo]').forEach(function (el) {
-      el.src = cardLogoSrc;
-      el.classList.toggle('logo-white', !!invert);
-    });
+    var rectoDark = isDarkHex(c.rectoBg);
+    var versoLogoDark = (currentTpl === 'industrial' || currentTpl === 'split') ? isDarkHex(c.primary) : isDarkHex(c.versoBg);
+    var invert = customLogo && $('cInvertLogo').checked;
+
+    var imgR = document.querySelector('img[data-card-logo="r"]');
+    var imgV = document.querySelector('img[data-card-logo="v"]');
+    if (imgR) { imgR.src = customLogo || defaultLogoSvg(brand.name, rectoDark ? '#ffffff' : c.primary, c.accent); imgR.classList.toggle('logo-white', !!(invert && rectoDark)); }
+    if (imgV) { imgV.src = customLogo || defaultLogoSvg(brand.name, versoLogoDark ? '#ffffff' : c.primary, c.accent); imgV.classList.toggle('logo-white', !!(invert && versoLogoDark)); }
     if (typeof sync3d === 'function') sync3d();
   }
+
+  function saveTplColors() {
+    tplColors[currentTpl] = {
+      primary: $('dPrimary').value, accent: $('dAccent').value,
+      rectoBg: $('dRectoBg').value, versoBg: $('dVersoBg').value,
+      titleColor: $('dTitleCol').value, textColor: $('dTextCol').value
+    };
+    try { localStorage.setItem(TPL_KEY, JSON.stringify(tplColors)); } catch (e) {}
+    applyBrand();
+  }
+  ['dPrimary','dAccent','dRectoBg','dVersoBg','dTitleCol','dTextCol'].forEach(function (id) { $(id).addEventListener('input', saveTplColors); });
+  $('dResetCol').addEventListener('click', function () {
+    delete tplColors[currentTpl];
+    try { localStorage.setItem(TPL_KEY, JSON.stringify(tplColors)); } catch (e) {}
+    fillColorInputs(); applyBrand();
+  });
 
   document.querySelectorAll('[data-set-tpl]').forEach(function (btn) {
     btn.addEventListener('click', function () {
       currentTpl = btn.dataset.setTpl;
       document.querySelectorAll('[data-set-tpl]').forEach(function (b) { b.setAttribute('aria-pressed', b === btn); });
       document.querySelectorAll('.bcard').forEach(function (c) { c.setAttribute('data-tpl', currentTpl); });
-      applyBrand(); render();
+      fillColorInputs(); applyBrand(); render();
     });
   });
 
@@ -1094,6 +1161,7 @@ function(t){t.__bidiEngine__=t.prototype.__bidiEngine__=function(t){var r,n,i,a,
   stage3d.addEventListener('pointermove', function (e) { if (!drag3d) return; rot.y = drag3d.ry + (e.clientX - drag3d.x) * 0.55; rot.x = Math.max(-26, Math.min(26, drag3d.rx - (e.clientY - drag3d.y) * 0.35)); apply3d(); });
   ['pointerup', 'pointercancel'].forEach(function (t) { stage3d.addEventListener(t, function () { drag3d = null; stage3d.classList.remove('dragging'); }); });
 
+  fillColorInputs();
   applyBrand();
   switchMode('perso');
   if (document.fonts && document.fonts.ready) document.fonts.ready.then(render);

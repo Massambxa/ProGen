@@ -41,6 +41,9 @@
   .tpl-btn { padding:8px 10px; border-radius:9px; border:1.5px solid var(--line); background:#fff; color:var(--navy); font-size:12.5px; font-weight:700; display:flex; align-items:center; justify-content:center; gap:8px; }
   .tpl-btn:hover { border-color:var(--blue); }
   .tpl-btn[aria-pressed=true] { border-color:var(--blue); background:#EFF6FB; box-shadow:0 0 0 2px rgba(14,133,204,.16); }
+  .color-grid { display:grid; grid-template-columns:repeat(auto-fit, minmax(130px, 1fr)); gap:8px 10px; }
+  .color-grid label { display:flex; align-items:center; justify-content:space-between; gap:6px; margin:0; font-size:12px; font-weight:600; color:#334155; background:#fff; border:1px solid var(--line); border-radius:8px; padding:5px 8px; }
+  .color-grid input[type=color] { width:28px; height:24px; border:0; padding:0; background:transparent; cursor:pointer; }
   .actions { display:flex; gap:10px; flex-wrap:wrap; margin-top:16px; }
   button, .mini-btn { padding:10px 18px; font-size:14px; font-weight:600; border-radius:8px; border:1px solid var(--blue); cursor:pointer; font-family:inherit; display:inline-flex; align-items:center; justify-content:center; }
   .mini-btn { padding:6px 12px; font-size:12px; border-color:#C3CEDA; background:#fff; color:var(--navy); }
@@ -109,6 +112,22 @@
       <button type="button" class="tpl-btn" data-set-tpl="compact" aria-pressed="false">Compact Moderne</button>
       <button type="button" class="tpl-btn" data-set-tpl="banner" aria-pressed="false">Bandeau Corporate</button>
     </div>
+
+    <details class="brand-cfg" style="margin-bottom:16px">
+      <summary>Couleurs de ce design (Fond, Titres, Textes)</summary>
+      <div class="brand-cfg-body">
+        <div class="color-grid">
+          <label>Principale <input type="color" id="dPrimary"></label>
+          <label>Accent <input type="color" id="dAccent"></label>
+          <label>Fond <input type="color" id="dBg"></label>
+          <label>Titre / Nom <input type="color" id="dTitleCol"></label>
+          <label>Textes <input type="color" id="dTextCol"></label>
+        </div>
+        <div style="margin-top:9px;text-align:right">
+          <button type="button" class="mini-btn" id="dResetCol">Réinitialiser ce design</button>
+        </div>
+      </div>
+    </details>
 
     <div class="grid">
       <div>
@@ -215,9 +234,28 @@
   }
 
   var currentTpl = 'classic';
+  var TPL_KEY = 'brandkit_sig_tplcolors_v1';
+  var tplColors = {};
+  try { tplColors = JSON.parse(localStorage.getItem(TPL_KEY) || '{}'); } catch (e) { tplColors = {}; }
+
+  function defaultTplColors(tpl) {
+    if (tpl === 'banner') return { primary: brand.primary, accent: brand.accent, bg: '#FFFFFF', titleColor: '#FFFFFF', textColor: '#334155' };
+    return { primary: brand.primary, accent: brand.accent, bg: '#FFFFFF', titleColor: brand.primary, textColor: '#334155' };
+  }
+  function getTplColors(tpl) { return Object.assign(defaultTplColors(tpl), tplColors[tpl] || {}); }
+  function fillColorInputs() {
+    var c = getTplColors(currentTpl);
+    $('dPrimary').value = c.primary; $('dAccent').value = c.accent;
+    $('dBg').value = c.bg; $('dTitleCol').value = c.titleColor; $('dTextCol').value = c.textColor;
+  }
+
   function build() {
-    var pCol = brand.primary || '#0A1D37';
-    var aCol = brand.accent || '#0E85CC';
+    var c = getTplColors(currentTpl);
+    var pCol = c.primary || '#0A1D37';
+    var aCol = c.accent || '#0E85CC';
+    var bgCol = c.bg || '#FFFFFF';
+    var tCol = c.titleColor || pCol;
+    var txCol = c.textColor || '#334155';
     var aHex = aCol.replace('#', '');
     var civ = $('civ').value;
     var fullName = (civ ? civ + ' ' : '') + ($('name').value.trim() || 'Prénom NOM');
@@ -227,15 +265,15 @@
     var email = $('email').value.trim();
 
     var phones = [];
-    if (mobile) phones.push('<a href="tel:' + telHref(mobile) + '" style="color:' + pCol + ';text-decoration:none;font-weight:600;">' + esc(mobile) + '</a>');
-    if (fixe) phones.push('<a href="tel:' + telHref(fixe) + '" style="color:#334155;text-decoration:none;font-weight:500;">' + esc(fixe) + '</a>');
+    if (mobile) phones.push('<a href="tel:' + telHref(mobile) + '" style="color:' + txCol + ';text-decoration:none;font-weight:600;">' + esc(mobile) + '</a>');
+    if (fixe) phones.push('<a href="tel:' + telHref(fixe) + '" style="color:' + txCol + ';text-decoration:none;font-weight:500;">' + esc(fixe) + '</a>');
 
     var phoneRow = phones.length
-      ? '<tr><td style="padding:0 0 5px 0;"><table cellpadding="0" cellspacing="0" border="0" role="presentation" style="border-collapse:collapse;"><tr><td width="24" valign="middle" style="width:24px;padding:0 8px 0 0;"><img src="https://img.icons8.com/ios-filled/50/' + aHex + '/phone.png" width="15" height="15" alt="Tél" style="display:block;border:0;width:15px;height:15px;"></td><td valign="middle" style="font-family:\'Segoe UI\',Arial,sans-serif;font-size:13px;line-height:18px;color:#334155;">' + phones.join(' <span style="color:#94a3b8;">/</span> ') + '</td></tr></table></td></tr>'
+      ? '<tr><td style="padding:0 0 5px 0;"><table cellpadding="0" cellspacing="0" border="0" role="presentation" style="border-collapse:collapse;"><tr><td width="24" valign="middle" style="width:24px;padding:0 8px 0 0;"><img src="https://img.icons8.com/ios-filled/50/' + aHex + '/phone.png" width="15" height="15" alt="Tél" style="display:block;border:0;width:15px;height:15px;"></td><td valign="middle" style="font-family:\'Segoe UI\',Arial,sans-serif;font-size:13px;line-height:18px;color:' + txCol + ';">' + phones.join(' <span style="color:#94a3b8;">/</span> ') + '</td></tr></table></td></tr>'
       : '';
 
     var emailRow = email
-      ? '<tr><td style="padding:0 0 5px 0;"><table cellpadding="0" cellspacing="0" border="0" role="presentation" style="border-collapse:collapse;"><tr><td width="24" valign="middle" style="width:24px;padding:0 8px 0 0;"><img src="https://img.icons8.com/ios-filled/50/' + aHex + '/new-post.png" width="15" height="15" alt="Email" style="display:block;border:0;width:15px;height:15px;"></td><td valign="middle"><a href="mailto:' + esc(email) + '" style="font-family:\'Segoe UI\',Arial,sans-serif;font-size:13px;line-height:18px;color:#334155;text-decoration:none;font-weight:500;">' + esc(email) + '</a></td></tr></table></td></tr>'
+      ? '<tr><td style="padding:0 0 5px 0;"><table cellpadding="0" cellspacing="0" border="0" role="presentation" style="border-collapse:collapse;"><tr><td width="24" valign="middle" style="width:24px;padding:0 8px 0 0;"><img src="https://img.icons8.com/ios-filled/50/' + aHex + '/new-post.png" width="15" height="15" alt="Email" style="display:block;border:0;width:15px;height:15px;"></td><td valign="middle"><a href="mailto:' + esc(email) + '" style="font-family:\'Segoe UI\',Arial,sans-serif;font-size:13px;line-height:18px;color:' + txCol + ';text-decoration:none;font-weight:500;">' + esc(email) + '</a></td></tr></table></td></tr>'
       : '';
 
     var webRow = brand.web
@@ -243,57 +281,57 @@
       : '';
 
     var addrRow = brand.addr
-      ? '<tr><td style="padding:0 0 11px 0;"><table cellpadding="0" cellspacing="0" border="0" role="presentation" style="border-collapse:collapse;"><tr><td width="24" valign="middle" style="width:24px;padding:0 8px 0 0;"><img src="https://img.icons8.com/ios-filled/50/' + aHex + '/marker.png" width="15" height="15" alt="Adresse" style="display:block;border:0;width:15px;height:15px;"></td><td valign="middle"><span style="font-family:\'Segoe UI\',Arial,sans-serif;font-size:12.5px;line-height:17px;color:#334155;">' + esc(brand.addr) + '</span></td></tr></table></td></tr>'
+      ? '<tr><td style="padding:0 0 11px 0;"><table cellpadding="0" cellspacing="0" border="0" role="presentation" style="border-collapse:collapse;"><tr><td width="24" valign="middle" style="width:24px;padding:0 8px 0 0;"><img src="https://img.icons8.com/ios-filled/50/' + aHex + '/marker.png" width="15" height="15" alt="Adresse" style="display:block;border:0;width:15px;height:15px;"></td><td valign="middle"><span style="font-family:\'Segoe UI\',Arial,sans-serif;font-size:12.5px;line-height:17px;color:' + txCol + ';">' + esc(brand.addr) + '</span></td></tr></table></td></tr>'
       : '';
 
     var sloganRow = brand.slogan
-      ? '<tr><td style="font-family:Georgia,\'Times New Roman\',serif;font-size:12.5px;line-height:17px;color:' + pCol + ';padding:2px 0 0 0;font-weight:bold;font-style:italic;">' + esc(brand.slogan) + '</td></tr>'
+      ? '<tr><td style="font-family:Georgia,\'Times New Roman\',serif;font-size:12.5px;line-height:17px;color:' + tCol + ';padding:2px 0 0 0;font-weight:bold;font-style:italic;">' + esc(brand.slogan) + '</td></tr>'
       : '';
 
     var logoSrc = brand.logoUrl || brand.logoData || defaultLogoSvg(brand.name, pCol, aCol);
     var acts = (brand.activities || '').split(/[·•|\/\n]+/).map(function (s) { return s.trim(); }).filter(Boolean);
     var actRows = acts.map(function (a) {
-      return '<tr><td style="font-family:\'Segoe UI\',Arial,sans-serif;font-size:11.5px;line-height:17px;color:#475569;white-space:nowrap;"><span style="color:' + aCol + ';font-weight:bold;">&#10003;</span>&nbsp;' + esc(a) + '</td></tr>';
+      return '<tr><td style="font-family:\'Segoe UI\',Arial,sans-serif;font-size:11.5px;line-height:17px;color:' + txCol + ';white-space:nowrap;"><span style="color:' + aCol + ';font-weight:bold;">&#10003;</span>&nbsp;' + esc(a) + '</td></tr>';
     }).join('');
 
     if (currentTpl === 'compact') {
-      return '<table cellpadding="0" cellspacing="0" border="0" role="presentation" width="560" style="border-collapse:collapse;width:560px;background-color:#ffffff;">' +
+      return '<table cellpadding="0" cellspacing="0" border="0" role="presentation" width="560" style="border-collapse:collapse;width:560px;background-color:' + bgCol + ';">' +
         '<tr><td style="padding:10px;">' +
         '<table cellpadding="0" cellspacing="0" border="0" role="presentation" width="540" style="border-collapse:collapse;"><tr>' +
         '<td width="150" valign="middle" align="center" style="width:150px;padding:0 16px 0 0;border-right:3px solid ' + aCol + ';"><a href="' + esc(brand.web ? webHref(brand.web) : '#') + '" target="_blank" style="text-decoration:none;"><img src="' + logoSrc + '" width="130" alt="' + esc(brand.name) + '" style="display:block;border:0;width:130px;max-height:60px;object-fit:contain;"></a></td>' +
         '<td valign="middle" style="padding:0 0 0 18px;"><table cellpadding="0" cellspacing="0" border="0" role="presentation" width="100%" style="border-collapse:collapse;">' +
-        '<tr><td style="font-family:\'Segoe UI\',Arial,sans-serif;font-size:18px;line-height:22px;color:' + pCol + ';font-weight:bold;">' + esc(fullName) + '</td></tr>' +
-        '<tr><td style="font-family:\'Segoe UI\',Arial,sans-serif;font-size:13px;line-height:17px;color:' + aCol + ';font-weight:600;padding-bottom:8px;">' + esc(title) + ' &nbsp;<span style="color:#cbd5e1;">|</span>&nbsp; <span style="color:' + pCol + ';">' + esc(brand.name) + '</span></td></tr>' +
+        '<tr><td style="font-family:\'Segoe UI\',Arial,sans-serif;font-size:18px;line-height:22px;color:' + tCol + ';font-weight:bold;">' + esc(fullName) + '</td></tr>' +
+        '<tr><td style="font-family:\'Segoe UI\',Arial,sans-serif;font-size:13px;line-height:17px;color:' + aCol + ';font-weight:600;padding-bottom:8px;">' + esc(title) + ' &nbsp;<span style="color:#cbd5e1;">|</span>&nbsp; <span style="color:' + tCol + ';">' + esc(brand.name) + '</span></td></tr>' +
         phoneRow + emailRow + webRow + addrRow +
         '</table></td></tr></table></td></tr></table>';
     }
 
     if (currentTpl === 'banner') {
-      return '<table cellpadding="0" cellspacing="0" border="0" role="presentation" width="620" style="border-collapse:collapse;width:620px;background-color:#ffffff;border:1px solid #e2e8f0;">' +
+      return '<table cellpadding="0" cellspacing="0" border="0" role="presentation" width="620" style="border-collapse:collapse;width:620px;background-color:' + bgCol + ';border:1px solid #e2e8f0;">' +
         '<tr><td style="background-color:' + pCol + ';padding:12px 18px;border-bottom:3px solid ' + aCol + ';"><table cellpadding="0" cellspacing="0" border="0" role="presentation" width="100%" style="border-collapse:collapse;"><tr>' +
-        '<td valign="middle"><div style="font-family:\'Segoe UI\',Arial,sans-serif;font-size:19px;line-height:23px;color:#ffffff;font-weight:bold;">' + esc(fullName) + '</div>' +
+        '<td valign="middle"><div style="font-family:\'Segoe UI\',Arial,sans-serif;font-size:19px;line-height:23px;color:' + tCol + ';font-weight:bold;">' + esc(fullName) + '</div>' +
         '<div style="font-family:\'Segoe UI\',Arial,sans-serif;font-size:13px;line-height:17px;color:#cbd5e1;font-weight:600;padding-top:2px;">' + esc(title) + '</div></td>' +
-        '<td align="right" valign="middle" style="font-family:\'Segoe UI\',Arial,sans-serif;font-size:12px;color:#ffffff;font-weight:bold;letter-spacing:1px;text-transform:uppercase;">' + esc(brand.name) + '</td>' +
+        '<td align="right" valign="middle" style="font-family:\'Segoe UI\',Arial,sans-serif;font-size:12px;color:' + tCol + ';font-weight:bold;letter-spacing:1px;text-transform:uppercase;">' + esc(brand.name) + '</td>' +
         '</tr></table></td></tr>' +
         '<tr><td style="padding:14px 18px;"><table cellpadding="0" cellspacing="0" border="0" role="presentation" width="100%" style="border-collapse:collapse;"><tr>' +
         '<td valign="top" width="380"><table cellpadding="0" cellspacing="0" border="0" role="presentation" width="100%" style="border-collapse:collapse;">' + phoneRow + emailRow + webRow + addrRow + '</table></td>' +
         '<td valign="middle" align="right"><a href="' + esc(brand.web ? webHref(brand.web) : '#') + '" target="_blank" style="text-decoration:none;"><img src="' + logoSrc + '" width="145" alt="' + esc(brand.name) + '" style="display:block;border:0;width:145px;max-height:54px;object-fit:contain;"></a></td>' +
         '</tr></table></td></tr>' +
-        (acts.length ? '<tr><td style="background-color:#f8fafc;border-top:1px solid #e2e8f0;padding:8px 18px;font-family:\'Segoe UI\',Arial,sans-serif;font-size:11px;color:#475569;text-align:center;">' + acts.map(esc).join(' &nbsp;<span style="color:' + aCol + ';font-weight:bold;">&bull;</span>&nbsp; ') + '</td></tr>' : '') +
+        (acts.length ? '<tr><td style="background-color:#f8fafc;border-top:1px solid #e2e8f0;padding:8px 18px;font-family:\'Segoe UI\',Arial,sans-serif;font-size:11px;color:' + txCol + ';text-align:center;">' + acts.map(esc).join(' &nbsp;<span style="color:' + aCol + ';font-weight:bold;">&bull;</span>&nbsp; ') + '</td></tr>' : '') +
         '</table>';
     }
 
-    return '<table cellpadding="0" cellspacing="0" border="0" role="presentation" width="650" style="border-collapse:collapse;width:650px;background-color:#ffffff;">' +
+    return '<table cellpadding="0" cellspacing="0" border="0" role="presentation" width="650" style="border-collapse:collapse;width:650px;background-color:' + bgCol + ';">' +
       '<tr><td style="padding:12px 10px 10px 10px;"><table cellpadding="0" cellspacing="0" border="0" role="presentation" width="630" style="border-collapse:collapse;"><tr>' +
       '<td valign="top" width="355" style="width:355px;padding:0 16px 0 0;border-right:2px solid #e2e8f0;"><table cellpadding="0" cellspacing="0" border="0" role="presentation" width="100%" style="border-collapse:collapse;">' +
-      '<tr><td style="font-family:\'Segoe UI\',Arial,sans-serif;font-size:20px;line-height:24px;color:' + pCol + ';padding:0 0 3px 0;font-weight:bold;">' + esc(fullName) + '</td></tr>' +
+      '<tr><td style="font-family:\'Segoe UI\',Arial,sans-serif;font-size:20px;line-height:24px;color:' + tCol + ';padding:0 0 3px 0;font-weight:bold;">' + esc(fullName) + '</td></tr>' +
       '<tr><td style="font-family:\'Segoe UI\',Arial,sans-serif;font-size:15px;line-height:19px;color:' + aCol + ';padding:0 0 8px 0;font-weight:600;">' + esc(title) + '</td></tr>' +
       '<tr><td style="padding:0 0 11px 0;"><table cellpadding="0" cellspacing="0" border="0" role="presentation" width="42" style="border-collapse:collapse;"><tr><td height="3" style="height:3px;line-height:3px;font-size:1px;background-color:' + aCol + ';">&nbsp;</td></tr></table></td></tr>' +
       phoneRow + emailRow + webRow + addrRow + sloganRow +
       '</table></td>' +
       '<td valign="top" width="257" style="width:257px;padding:0 0 0 18px;"><table cellpadding="0" cellspacing="0" border="0" role="presentation" width="100%" style="border-collapse:collapse;">' +
       '<tr><td style="padding:0 0 12px 0;"><a href="' + esc(brand.web ? webHref(brand.web) : '#') + '" target="_blank" style="text-decoration:none;"><img src="' + logoSrc + '" width="155" alt="' + esc(brand.name) + '" style="display:block;border:0;width:155px;max-height:56px;object-fit:contain;"></a></td></tr>' +
-      (acts.length ? '<tr><td style="font-family:\'Segoe UI\',Arial,sans-serif;font-size:12px;line-height:16px;color:' + pCol + ';padding:0 0 6px 0;font-weight:bold;text-transform:uppercase;letter-spacing:0.6px;">NOS EXPERTISES</td></tr>' + actRows : '') +
+      (acts.length ? '<tr><td style="font-family:\'Segoe UI\',Arial,sans-serif;font-size:12px;line-height:16px;color:' + tCol + ';padding:0 0 6px 0;font-weight:bold;text-transform:uppercase;letter-spacing:0.6px;">NOS EXPERTISES</td></tr>' + actRows : '') +
       '</table></td></tr></table></td></tr>' +
       '<tr><td style="padding:4px 0 0 0;"><table cellpadding="0" cellspacing="0" border="0" role="presentation" width="650" style="border-collapse:collapse;width:650px;border-top:3px solid ' + aCol + ';background-color:#f4f7fa;">' +
       '<tr><td style="font-family:\'Segoe UI\',Arial,sans-serif;font-size:10px;line-height:14px;color:' + pCol + ';padding:8px 14px 3px 14px;font-weight:bold;">' + esc(brand.legal || brand.name) + '</td></tr>' +
@@ -302,11 +340,23 @@
       '</table></td></tr></table>';
   }
 
+  function saveTplColors() {
+    tplColors[currentTpl] = { primary: $('dPrimary').value, accent: $('dAccent').value, bg: $('dBg').value, titleColor: $('dTitleCol').value, textColor: $('dTextCol').value };
+    try { localStorage.setItem(TPL_KEY, JSON.stringify(tplColors)); } catch (e) {}
+    render();
+  }
+  ['dPrimary','dAccent','dBg','dTitleCol','dTextCol'].forEach(function (id) { $(id).addEventListener('input', saveTplColors); });
+  $('dResetCol').addEventListener('click', function () {
+    delete tplColors[currentTpl];
+    try { localStorage.setItem(TPL_KEY, JSON.stringify(tplColors)); } catch (e) {}
+    fillColorInputs(); render();
+  });
+
   document.querySelectorAll('[data-set-tpl]').forEach(function (btn) {
     btn.addEventListener('click', function () {
       currentTpl = btn.dataset.setTpl;
       document.querySelectorAll('[data-set-tpl]').forEach(function (b) { b.setAttribute('aria-pressed', b === btn); });
-      render();
+      fillColorInputs(); render();
     });
   });
 
@@ -358,6 +408,7 @@
   });
 
   fillInputs();
+  fillColorInputs();
   render();
 })();
 </script>

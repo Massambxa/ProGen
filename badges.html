@@ -55,6 +55,9 @@ details.brand-cfg[open] summary::after { transform:rotate(180deg); }
 .tpl-btn:hover { border-color:var(--blue); }
 .tpl-btn[aria-pressed=true] { border-color:var(--blue); background:#EFF6FB; box-shadow:0 0 0 2px rgba(14,133,204,.16); }
 .tpl-thumb { width:100%; height:26px; border-radius:5px; overflow:hidden; position:relative; border:1px solid rgba(15,23,42,.1); }
+.color-grid { display:grid; grid-template-columns:1fr 1fr; gap:8px 12px; }
+.color-grid label { display:flex; align-items:center; justify-content:space-between; gap:6px; margin:0; font-size:12px; font-weight:600; color:#334155; background:#fff; border:1px solid var(--line); border-radius:8px; padding:5px 8px; }
+.color-grid input[type=color] { width:28px; height:24px; border:0; padding:0; background:transparent; cursor:pointer; }
 .stage[hidden], [role=tabpanel][hidden] { display:none !important; }
 .stage.offscreen { position:fixed; left:-10000px; top:0; visibility:hidden; pointer-events:none; }
 #printArea { display:none; }
@@ -147,7 +150,10 @@ button:disabled { opacity:.6; cursor:progress; }
 @media (max-width:700px) { .scaler { --k:1.45; } .holder3d { --k3:0.78; } .stage3d { height:380px; } main { padding:16px; } header.app .sep { display:none; } }
 
 /* ---------- badge CR80 (54 × 85,6 mm) ---------- */
-.card { width:54mm; height:85.6mm; position:relative; overflow:hidden; background:#fff; border-radius:3.2mm; color:var(--navy); font-family:'Inter',sans-serif; }
+.card { width:54mm; height:85.6mm; position:relative; overflow:hidden; background:var(--recto-bg,#fff); border-radius:3.2mm; color:var(--text-color,#334155); font-family:'Inter',sans-serif; }
+.card.card-verso { background:var(--verso-bg,#fff); }
+.card .card-name { color:var(--title-color,var(--navy)) !important; }
+.card .card-poste, .card .card-verso-txt { color:var(--text-color,#475569) !important; }
 .abs { position:absolute; }
 .h { font-family:'Montserrat',sans-serif; }
 .card-bg { left:0; top:0; width:54mm; height:85.6mm; pointer-events:none; }
@@ -179,16 +185,12 @@ button:disabled { opacity:.6; cursor:progress; }
 .card[data-tpl="industrial"] .footer-clean { height:5mm; background:var(--navy); color:#fff; border-top:0; }
 
 /* Style 3 : Executive Dark (mode sombre premium) */
-.card[data-tpl="dark"] { background:var(--navy); color:#fff; }
 .card[data-tpl="dark"] .logo-slot img, .card[data-tpl="dark"] .logo-slot-verso img { filter:drop-shadow(0 0 4px rgba(255,255,255,.18)); }
 .card[data-tpl="dark"] .pring { background:var(--blue); box-shadow:0 1mm 3mm rgba(0,0,0,.45); }
 .card[data-tpl="dark"] .photo { border-color:var(--blue); background:#132A4A; }
-.card[data-tpl="dark"] .card-name { color:#fff !important; }
-.card[data-tpl="dark"] .card-poste { color:#CBD5E1 !important; }
-.card[data-tpl="dark"] .card-verso-txt { color:#CBD5E1 !important; }
-.card[data-tpl="dark"] .card-verso-txt b { color:#fff !important; }
+.card[data-tpl="dark"] .card-verso-txt b { color:var(--title-color,#fff); }
 .card[data-tpl="dark"] .band { background:rgba(255,255,255,.08); border-top:.3mm solid rgba(255,255,255,.15); border-bottom:.3mm solid rgba(255,255,255,.15); }
-.card[data-tpl="dark"] .footer-clean { background:rgba(0,0,0,.25); color:#CBD5E1; border-top:.45mm solid var(--blue); }
+.card[data-tpl="dark"] .footer-clean { background:rgba(0,0,0,.25); color:var(--text-color,#CBD5E1); border-top:.45mm solid var(--blue); }
 
 /* Style 4 : Vague Moderne (photo ronde + vague fluide) */
 .card[data-tpl="wave"] .pring { left:13.5mm; top:19.6mm; width:27mm; height:27mm; border-radius:50%; background:var(--blue); box-shadow:0 1mm 2.6mm rgba(10,29,55,.22); }
@@ -266,6 +268,23 @@ button:disabled { opacity:.6; cursor:progress; }
         <span class="tpl-thumb" style="background:radial-gradient(ellipse at 50% -20%, var(--navy) 58%, var(--blue) 63%, #fff 66%)"></span>Vague
       </button>
     </div>
+
+    <details class="brand-cfg" style="margin-bottom:16px">
+      <summary>Couleurs de ce design (Recto, Verso, Titres)</summary>
+      <div class="brand-cfg-body">
+        <div class="color-grid">
+          <label>Principale <input type="color" id="dPrimary"></label>
+          <label>Accent <input type="color" id="dAccent"></label>
+          <label>Fond Recto <input type="color" id="dRectoBg"></label>
+          <label>Fond Verso <input type="color" id="dVersoBg"></label>
+          <label>Titres <input type="color" id="dTitleCol"></label>
+          <label>Textes <input type="color" id="dTextCol"></label>
+        </div>
+        <div style="margin-top:9px;text-align:right">
+          <button type="button" class="mini-btn" id="dResetCol">Réinitialiser ce design</button>
+        </div>
+      </div>
+    </details>
     <div id="formA" role="tabpanel" aria-labelledby="tabA">
       <h2>Informations du collaborateur</h2>
       <div class="row">
@@ -413,7 +432,7 @@ button:disabled { opacity:.6; cursor:progress; }
 </div></div></div>
 
       <div class="face"><span class="fl">VERSO</span><div class="scaler">
-<div class="card" id="verso" data-tpl="clean">
+<div class="card card-verso" id="verso" data-tpl="clean">
   <svg class="abs card-bg bg-layer bg-clean" viewBox="0 0 54 85.6" preserveAspectRatio="none" aria-hidden="true">
     <defs><linearGradient id="fadeTopV" x1="0" y1="0" x2="0" y2="1"><stop class="grad-accent" offset="0%" stop-color="#0E85CC" stop-opacity="0.14"/><stop class="grad-primary" offset="50%" stop-color="#0A1D37" stop-opacity="0.03"/><stop offset="100%" stop-color="#FFFFFF" stop-opacity="0"/></linearGradient></defs>
     <rect x="0" y="0" width="54" height="34" fill="url(#fadeTopV)"/>
@@ -487,7 +506,7 @@ button:disabled { opacity:.6; cursor:progress; }
 </div></div></div>
 
       <div class="face"><span class="fl">VERSO</span><div class="scaler">
-<div class="card" id="vverso" data-tpl="clean">
+<div class="card card-verso" id="vverso" data-tpl="clean">
   <svg class="abs card-bg bg-layer bg-clean" viewBox="0 0 54 85.6" preserveAspectRatio="none" aria-hidden="true">
     <defs><linearGradient id="fadeTopVV" x1="0" y1="0" x2="0" y2="1"><stop class="grad-accent" offset="0%" stop-color="#0E85CC" stop-opacity="0.14"/><stop class="grad-primary" offset="50%" stop-color="#0A1D37" stop-opacity="0.03"/><stop offset="100%" stop-color="#FFFFFF" stop-opacity="0"/></linearGradient></defs>
     <rect x="0" y="0" width="54" height="34" fill="url(#fadeTopVV)"/>
@@ -974,24 +993,59 @@ function(t){t.__bidiEngine__=t.prototype.__bidiEngine__=function(t){var r,n,i,a,
     return 'data:image/svg+xml;charset=utf-8,' + encodeURIComponent(svg);
   }
 
+  var currentTpl = 'clean';
+  var TPL_KEY = 'brandkit_badge_tplcolors_v1';
+  var tplColors = {};
+  try { tplColors = JSON.parse(localStorage.getItem(TPL_KEY) || '{}'); } catch (e) { tplColors = {}; }
+
+  function defaultTplColors(tpl) {
+    if (tpl === 'dark') {
+      return { primary: brand.primary, accent: brand.accent, rectoBg: brand.primary, versoBg: brand.primary, titleColor: '#FFFFFF', textColor: '#CBD5E1' };
+    }
+    return { primary: brand.primary, accent: brand.accent, rectoBg: '#FFFFFF', versoBg: '#FFFFFF', titleColor: brand.primary, textColor: '#475569' };
+  }
+  function getTplColors(tpl) {
+    return Object.assign(defaultTplColors(tpl), tplColors[tpl] || {});
+  }
+  function fillColorInputs() {
+    var c = getTplColors(currentTpl);
+    $('dPrimary').value = c.primary; $('dAccent').value = c.accent;
+    $('dRectoBg').value = c.rectoBg; $('dVersoBg').value = c.versoBg;
+    $('dTitleCol').value = c.titleColor; $('dTextCol').value = c.textColor;
+  }
+  function isDarkHex(hex) {
+    var n = parseInt((hex || '#ffffff').replace('#',''), 16);
+    var r = (n >> 16) & 255, g = (n >> 8) & 255, b = n & 255;
+    return (0.299 * r + 0.587 * g + 0.114 * b) < 128;
+  }
+
   function applyBrand() {
-    document.documentElement.style.setProperty('--navy', brand.primary);
-    document.documentElement.style.setProperty('--ink', brand.primary);
-    document.documentElement.style.setProperty('--blue', brand.accent);
-    document.querySelectorAll('.svg-primary').forEach(function (el) { el.setAttribute('fill', brand.primary); });
-    document.querySelectorAll('.svg-accent').forEach(function (el) { el.setAttribute('fill', brand.accent); });
-    document.querySelectorAll('.svg-accent-stroke').forEach(function (el) { el.setAttribute('stroke', brand.accent); });
-    document.querySelectorAll('.grad-primary').forEach(function (el) { el.setAttribute('stop-color', brand.primary); });
-    document.querySelectorAll('.grad-accent').forEach(function (el) { el.setAttribute('stop-color', brand.accent); });
+    var c = getTplColors(currentTpl);
+    document.documentElement.style.setProperty('--navy', c.primary);
+    document.documentElement.style.setProperty('--ink', c.primary);
+    document.documentElement.style.setProperty('--blue', c.accent);
+    document.documentElement.style.setProperty('--recto-bg', c.rectoBg);
+    document.documentElement.style.setProperty('--verso-bg', c.versoBg);
+    document.documentElement.style.setProperty('--title-color', c.titleColor);
+    document.documentElement.style.setProperty('--text-color', c.textColor);
+
+    document.querySelectorAll('.svg-primary').forEach(function (el) { el.setAttribute('fill', c.primary); });
+    document.querySelectorAll('.svg-accent').forEach(function (el) { el.setAttribute('fill', c.accent); });
+    document.querySelectorAll('.svg-accent-stroke').forEach(function (el) { el.setAttribute('stroke', c.accent); });
+    document.querySelectorAll('.grad-primary').forEach(function (el) { el.setAttribute('stop-color', c.primary); });
+    document.querySelectorAll('.grad-accent').forEach(function (el) { el.setAttribute('stop-color', c.accent); });
     document.querySelectorAll('.strap-txt').forEach(function (el) { el.textContent = (brand.name || 'ENTREPRISE').toUpperCase(); });
 
-    var logoSrc = brand.logoData || brand.logoUrl || defaultLogoSvg(brand.name, currentTpl === 'dark' ? '#ffffff' : brand.primary, brand.accent);
-    $('headLogo').src = brand.logoData || brand.logoUrl || defaultLogoSvg(brand.name, brand.primary, brand.accent);
-    document.querySelectorAll('img[data-brand-logo]').forEach(function (el) { el.src = logoSrc; });
+    var custom = brand.logoData || brand.logoUrl;
+    $('headLogo').src = custom || defaultLogoSvg(brand.name, brand.primary, brand.accent);
+    var logoR = custom || defaultLogoSvg(brand.name, isDarkHex(c.rectoBg) ? '#ffffff' : c.primary, c.accent);
+    var logoV = custom || defaultLogoSvg(brand.name, isDarkHex(c.versoBg) ? '#ffffff' : c.primary, c.accent);
+    document.querySelectorAll('.card:not(.card-verso) img[data-brand-logo]').forEach(function (el) { el.src = logoR; });
+    document.querySelectorAll('.card.card-verso img[data-brand-logo]').forEach(function (el) { el.src = logoV; });
 
     var sh = '';
     for (var sx = -2; sx < 56; sx += 3.2) {
-      sh += '<polygon points="' + sx.toFixed(1) + ',80.6 ' + (sx + 1.5).toFixed(1) + ',80.6 ' + (sx + 2.5).toFixed(1) + ',77.8 ' + (sx + 1.0).toFixed(1) + ',77.8" fill="' + brand.accent + '"/>';
+      sh += '<polygon points="' + sx.toFixed(1) + ',80.6 ' + (sx + 1.5).toFixed(1) + ',80.6 ' + (sx + 2.5).toFixed(1) + ',77.8 ' + (sx + 1.0).toFixed(1) + ',77.8" fill="' + c.accent + '"/>';
     }
     document.querySelectorAll('.stripe-ind').forEach(function (g) { g.innerHTML = sh; });
 
@@ -1282,12 +1336,28 @@ function(t){t.__bidiEngine__=t.prototype.__bidiEngine__=function(t){var r,n,i,a,
     $('status').textContent = ''; render(); $('iPrenom').focus();
   });
 
-  var currentTpl = 'clean';
+  function saveTplColors() {
+    tplColors[currentTpl] = {
+      primary: $('dPrimary').value, accent: $('dAccent').value,
+      rectoBg: $('dRectoBg').value, versoBg: $('dVersoBg').value,
+      titleColor: $('dTitleCol').value, textColor: $('dTextCol').value
+    };
+    try { localStorage.setItem(TPL_KEY, JSON.stringify(tplColors)); } catch (e) {}
+    applyBrand();
+  }
+  ['dPrimary','dAccent','dRectoBg','dVersoBg','dTitleCol','dTextCol'].forEach(function (id) { $(id).addEventListener('input', saveTplColors); });
+  $('dResetCol').addEventListener('click', function () {
+    delete tplColors[currentTpl];
+    try { localStorage.setItem(TPL_KEY, JSON.stringify(tplColors)); } catch (e) {}
+    fillColorInputs(); applyBrand();
+  });
+
   document.querySelectorAll('[data-set-tpl]').forEach(function (btn) {
     btn.addEventListener('click', function () {
       currentTpl = btn.dataset.setTpl;
       document.querySelectorAll('[data-set-tpl]').forEach(function (b) { b.setAttribute('aria-pressed', b === btn); });
       document.querySelectorAll('.card').forEach(function (c) { c.setAttribute('data-tpl', currentTpl); });
+      fillColorInputs();
       applyBrand();
       if (!img.hidden) { st.base = Math.max((box.clientWidth || 100) / img.naturalWidth, (box.clientHeight || 100) / img.naturalHeight); clamp(); place(); }
       render();
@@ -1295,6 +1365,7 @@ function(t){t.__bidiEngine__=t.prototype.__bidiEngine__=function(t){var r,n,i,a,
   });
 
   fillBrandInputs();
+  fillColorInputs();
   applyBrand();
   renderV();
   if (document.fonts && document.fonts.ready) document.fonts.ready.then(render);
