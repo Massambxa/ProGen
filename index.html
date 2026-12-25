@@ -214,10 +214,14 @@
         <div class="logo-box">
           <div class="logo-prev" id="logoPrev"><span style="font-size:11px;color:#94A3B8">Aucun</span></div>
           <label class="btn-lbl btn-primary">Choisir un logo<input type="file" id="cLogoFile" accept="image/*" hidden></label>
+          <button type="button" id="bRemoveBg" title="Supprime automatiquement le fond uni autour du logo">Détourer le fond</button>
           <button type="button" id="bClearLogo">Retirer le logo</button>
           <div style="flex:1 1 240px">
             <input type="url" id="cLogoUrl" placeholder="Ou URL HTTPS du logo (recommandé pour la signature e-mail)">
           </div>
+          <label style="width:100%;display:flex;align-items:center;gap:7px;font-size:12px;color:#475569;margin:2px 0 0;cursor:pointer">
+            <input type="checkbox" id="cAutoRemoveBg" checked> Détourer automatiquement le fond blanc/uni à l'import (rendu transparent sur tous les supports)
+          </label>
         </div>
       </div>
     </div>
@@ -308,15 +312,87 @@
     });
   });
 
+  function removeBgDataUrl(dataUrl, cb) {
+    var im = new Image();
+    im.crossOrigin = 'anonymous';
+    im.onload = function () {
+      var w = im.naturalWidth, h = im.naturalHeight;
+      var maxDim = 900;
+      if (w > maxDim || h > maxDim) { var sc = maxDim / Math.max(w, h); w = Math.round(w * sc); h = Math.round(h * sc); }
+      var cv = document.createElement('canvas'); cv.width = w; cv.height = h;
+      var ctx = cv.getContext('2d'); ctx.drawImage(im, 0, 0, w, h);
+      var imgData;
+      try { imgData = ctx.getImageData(0, 0, w, h); } catch (err) { cb(dataUrl); return; }
+      var d = imgData.data;
+      var corners = [0, (w - 1) * 4, (h - 1) * w * 4, ((h - 1) * w + (w - 1)) * 4];
+      var tCorners = 0; corners.forEach(function (i) { if (d[i + 3] < 40) tCorners++; });
+      if (tCorners < 3) {
+        var bgR = 0, bgG = 0, bgB = 0;
+        corners.forEach(function (i) { bgR += d[i]; bgG += d[i + 1]; bgB += d[i + 2]; });
+        bgR /= 4; bgG /= 4; bgB /= 4;
+        var visited = new Uint8Array(w * h), queue = [];
+        for (var x = 0; x < w; x++) { queue.push(x); queue.push((h - 1) * w + x); }
+        for (var y = 1; y < h - 1; y++) { queue.push(y * w); queue.push(y * w + (w - 1)); }
+        var head = 0;
+        while (head < queue.length) {
+          var pos = queue[head++]; if (visited[pos]) continue; visited[pos] = 1;
+          var idx = pos * 4, dr = d[idx] - bgR, dg = d[idx + 1] - bgG, db = d[idx + 2] - bgB;
+          var dist = Math.sqrt(dr * dr + dg * dg + db * db);
+          if (dist < 42) {
+            d[idx + 3] = 0;
+            var px = pos % w, py = (pos - px) / w;
+            if (px > 0 && !visited[pos - 1]) queue.push(pos - 1);
+            if (px < w - 1 && !visited[pos + 1]) queue.push(pos + 1);
+            if (py > 0 && !visited[pos - w]) queue.push(pos - w);
+            if (py < h - 1 && !visited[pos + w]) queue.push(pos + w);
+          } else if (dist < 78) {
+            d[idx + 3] = Math.round(d[idx + 3] * ((dist - 42) / 36));
+          }
+        }
+        ctx.putImageData(imgData, 0, 0);
+      }
+      var minX = w, minY = h, maxX = 0, maxY = 0;
+      for (var yy = 0; yy < h; yy++) for (var xx = 0; xx < w; xx++) {
+        if (d[(yy * w + xx) * 4 + 3] > 20) {
+          if (xx < minX) minX = xx; if (xx > maxX) maxX = xx;
+          if (yy < minY) minY = yy; if (yy > maxY) maxY = yy;
+        }
+      }
+      if (maxX > minX && maxY > minY) {
+        var cw = maxX - minX + 1, ch = maxY - minY + 1;
+        var out = document.createElement('canvas'); out.width = cw; out.height = ch;
+        out.getContext('2d').drawImage(cv, minX, minY, cw, ch, 0, 0, cw, ch);
+        cb(out.toDataURL('image/png'));
+      } else cb(cv.toDataURL('image/png'));
+    };
+    im.onerror = function () { cb(dataUrl); };
+    im.src = dataUrl;
+  }
+
   $('cLogoFile').addEventListener('change', function (e) {
     var f = e.target.files[0];
     if (!f || !/^image\//.test(f.type)) return;
     var r = new FileReader();
     r.onload = function () {
-      profile.logoData = r.result;
-      save('Logo chargé et enregistré.');
+      if ($('cAutoRemoveBg').checked) {
+        removeBgDataUrl(r.result, function (cleanUrl) {
+          profile.logoData = cleanUrl;
+          save('Logo importé et fond détouré automatiquement !');
+        });
+      } else {
+        profile.logoData = r.result;
+        save('Logo chargé et enregistré.');
+      }
     };
     r.readAsDataURL(f);
+  });
+  $('bRemoveBg').addEventListener('click', function () {
+    var src = profile.logoData || profile.logoUrl;
+    if (!src) { flash('Importe d’abord un logo.'); return; }
+    removeBgDataUrl(src, function (cleanUrl) {
+      profile.logoData = cleanUrl;
+      save('Fond du logo supprimé et recadré !');
+    });
   });
   $('bClearLogo').addEventListener('click', function () {
     profile.logoData = ''; $('cLogoFile').value = ''; $('cLogoUrl').value = '';

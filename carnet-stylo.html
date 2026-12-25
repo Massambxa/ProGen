@@ -165,9 +165,9 @@ button:disabled { opacity:.6; cursor:progress; }
 .stage3d.dragging { cursor:grabbing; }
 .stage3d-scene { position:relative; width:100%; height:100%; display:flex; align-items:center; justify-content:center; gap:36px; perspective:1300px; z-index:2; }
 
-/* Carnet à spirale double métallique (Wire-O) réaliste */
-.book-rig { position:relative; transform-style:preserve-3d; transition:transform .55s cubic-bezier(.22,.8,.28,1); }
-.stage3d.dragging .book-rig, .stage3d.spinning .book-rig { transition:none; }
+/* Carnet + Stylo ensemble dans le même espace 3D (tournent ensemble !) */
+.coffret-rig { position:relative; display:flex; align-items:center; justify-content:center; gap:34px; transform-style:preserve-3d; transition:transform .55s cubic-bezier(.22,.8,.28,1); }
+.stage3d.dragging .coffret-rig, .stage3d.spinning .coffret-rig { transition:none; }
 .book-body { position:relative; width:252px; height:358px; transform-style:preserve-3d; }
 .book-face { position:absolute; inset:0; backface-visibility:hidden; -webkit-backface-visibility:hidden; border-radius:4px 12px 12px 4px; overflow:hidden;
   box-shadow:10px 18px 32px rgba(0,0,0,.32), 2px 4px 10px rgba(0,0,0,.20);
@@ -189,26 +189,34 @@ button:disabled { opacity:.6; cursor:progress; }
 .wire-loop.l2 { top:5.2px; }
 .wire-loop.l1 { top:0.8px; }
 
-/* ---------- STYLO FIN LAQUÉ RÉALISTE (HTML + CSS 3D — 100% fidèle à la photo) ---------- */
-.pen-real-wrap { position:relative; width:36px; height:278px; display:flex; align-items:center; justify-content:center; transform:rotate(4deg); }
-.pen-real-shadow { position:absolute; left:15px; top:12px; width:14px; height:256px; border-radius:10px; background:rgba(0,0,0,.34); filter:blur(7px); pointer-events:none; }
-.pen-real { position:relative; width:15px; height:262px; display:flex; flex-direction:column; align-items:center; z-index:2; }
-.pr-click { width:7px; height:10px; border-radius:3px 3px 1px 1px; background:var(--pm-grad); box-shadow:inset -1px 0 2px rgba(0,0,0,.4); }
+/* ---------- STYLO FIN LAQUÉ 3D VOLUMIQUE (pivote avec le carnet !) ---------- */
+.pen-real-wrap { position:relative; width:24px; height:266px; display:flex; align-items:center; justify-content:center; transform-style:preserve-3d; transform:translateZ(6px) rotateZ(2deg); }
+.pen-real { position:relative; width:15px; height:262px; display:flex; flex-direction:column; align-items:center; transform-style:preserve-3d; }
+.pr-click { width:7px; height:10px; border-radius:3px 3px 1px 1px; background:var(--pm-grad); box-shadow:inset -1px 0 2px rgba(0,0,0,.4); transform:translateZ(0); }
 .pr-cap-ring { width:13px; height:5px; border-radius:2px 2px 0 0; background:var(--pm-grad); }
-.pr-barrel { position:relative; width:15px; height:200px; border-radius:3px 3px 2px 2px; background:var(--pen-col, #111827); overflow:hidden;
+.pr-barrel-3d { position:relative; width:15px; height:200px; transform-style:preserve-3d; }
+.pr-face { position:absolute; inset:0; border-radius:3px 3px 2px 2px; background:var(--pen-col, #111827); overflow:hidden;
   box-shadow:inset 3px 0 4px rgba(255,255,255,.32), inset 5px 0 2px rgba(255,255,255,.16), inset -4px 0 6px rgba(0,0,0,.55);
 }
-/* Reflet spéculaire fin continu sur le corps laqué */
-.pr-barrel::after { content:''; position:absolute; left:3px; top:0; bottom:0; width:2.2px; background:linear-gradient(180deg, rgba(255,255,255,.55), rgba(255,255,255,.22) 50%, rgba(255,255,255,.48)); pointer-events:none; z-index:4; }
+.pr-face::after { content:''; position:absolute; left:3px; top:0; bottom:0; width:2.2px; background:linear-gradient(180deg, rgba(255,255,255,.55), rgba(255,255,255,.22) 50%, rgba(255,255,255,.48)); pointer-events:none; z-index:4; }
+.pr-front { transform:translateZ(7px); }
+.pr-back  { transform:rotateY(180deg) translateZ(7px); }
+.pr-left  { transform:rotateY(-90deg) translateZ(7px); }
+.pr-right { transform:rotateY(90deg) translateZ(7px); }
 .pr-mid-ring { position:absolute; left:0; right:0; top:118px; height:4.5px; background:var(--pm-grad); z-index:5; box-shadow:0 1px 2px rgba(0,0,0,.4), 0 -1px 1px rgba(0,0,0,.3); }
-/* Clip fin tendu métallique sur le côté droit */
-.pr-clip { position:absolute; right:-4.5px; top:15px; width:4px; height:76px; border-radius:0 3px 3px 0; background:var(--pm-grad); box-shadow:2px 3px 5px rgba(0,0,0,.35); z-index:6; }
+/* Clip fin tendu métallique en volume 3D */
+.pr-clip { position:absolute; right:-5px; top:15px; width:4px; height:76px; border-radius:0 3px 3px 0; background:var(--pm-grad); box-shadow:2px 3px 5px rgba(0,0,0,.35); transform:translateZ(4px); z-index:6; }
 .pr-clip::before { content:''; position:absolute; left:-4px; top:0; width:5px; height:4px; background:var(--pm-grad); }
 /* Zone logo + texte sur le stylo vertical (vraie balise IMG 100% fiable !) */
 .pr-mark-v { position:absolute; left:50%; top:62px; width:96px; height:13px; transform:translate(-50%,-50%) rotate(90deg); display:flex; align-items:center; justify-content:center; gap:5px; z-index:3; pointer-events:none; }
-.pr-mark-v img { height:10px; max-width:34px; object-fit:contain; display:block; }
+.pr-mark-v img { height:11px; max-width:36px; object-fit:contain; display:block; }
 .pr-mark-v span { font:700 6.5px 'Montserrat',sans-serif; letter-spacing:.8px; white-space:nowrap; }
-.pr-cone { width:15px; height:38px; clip-path:polygon(0 0, 100% 0, 66% 100%, 34% 100%); background:var(--pm-grad); }
+.pr-cone-3d { position:relative; width:15px; height:38px; transform-style:preserve-3d; }
+.pr-cone-f { position:absolute; inset:0; clip-path:polygon(0 0, 100% 0, 66% 100%, 34% 100%); background:var(--pm-grad); }
+.pr-cone-f.c1 { transform:translateZ(4px); }
+.pr-cone-f.c2 { transform:rotateY(180deg) translateZ(4px); }
+.pr-cone-f.c3 { transform:rotateY(90deg) translateZ(4px); }
+.pr-cone-f.c4 { transform:rotateY(-90deg) translateZ(4px); }
 .pr-tip { width:4.5px; height:7px; clip-path:polygon(15% 0, 85% 0, 60% 100%, 40% 100%); background:#0F172A; }
 
 /* ---------- GROS PLAN HORIZONTAL DU STYLO FIN LAQUÉ (HTML + IMG 100% net) ---------- */
@@ -275,10 +283,14 @@ button:disabled { opacity:.6; cursor:progress; }
           <div class="field"><label for="cWeb">Site web</label><input type="text" id="cWeb" placeholder="www.entreprise.com"></div>
         </div>
         <div class="field"><label for="cAddr">Adresse</label><input type="text" id="cAddr" placeholder="Ville, Pays"></div>
-        <div style="display:flex;gap:8px;flex-wrap:wrap">
+        <div style="display:flex;gap:8px;flex-wrap:wrap;align-items:center">
           <label class="mini-btn">Logo…<input type="file" id="cLogoFile" accept="image/*" hidden></label>
+          <button type="button" class="mini-btn" id="cRemoveBg" title="Supprime automatiquement le fond uni autour du logo">Détourer le fond</button>
           <button type="button" class="mini-btn" id="cLogoClear">Défaut</button>
         </div>
+        <label style="display:flex;align-items:center;gap:6px;font-size:11.5px;color:#475569;margin-top:7px;cursor:pointer">
+          <input type="checkbox" id="cAutoRemoveBg" checked> Détourer automatiquement le fond blanc à l'import
+        </label>
       </div>
     </details>
 
@@ -398,28 +410,32 @@ button:disabled { opacity:.6; cursor:progress; }
     <div class="wrap3d" id="wrap3d">
       <div class="stage3d" id="stage3d" data-desk="wood">
         <div class="stage3d-scene">
-          <div class="book-rig" id="rig3d">
+          <div class="coffret-rig" id="rig3d">
             <div class="book-body">
               <div class="wire-o" id="wireO"></div>
               <div class="book-pages"></div>
               <div class="book-face book-front" id="bookFront"><div class="book-gloss"></div></div>
               <div class="book-face book-back" id="bookBack"><div class="book-gloss"></div></div>
             </div>
-          </div>
 
-          <!-- Stylo fin laqué réaliste (HTML + IMG garanti 100%) -->
-          <div class="pen-real-wrap" aria-label="Stylo corporate fin">
-            <div class="pen-real-shadow"></div>
-            <div class="pen-real" id="penV">
-              <div class="pr-click"></div>
-              <div class="pr-cap-ring"></div>
-              <div class="pr-clip"></div>
-              <div class="pr-barrel">
-                <div class="pr-mark-v" id="penMarkV"></div>
-                <div class="pr-mid-ring"></div>
+            <!-- Stylo fin laqué 3D volumique (tourne en synchronisation avec le carnet !) -->
+            <div class="pen-real-wrap" aria-label="Stylo corporate fin 3D">
+              <div class="pen-real" id="penV">
+                <div class="pr-click"></div>
+                <div class="pr-cap-ring"></div>
+                <div class="pr-clip"></div>
+                <div class="pr-barrel-3d">
+                  <div class="pr-face pr-front"><div class="pr-mark-v" id="penMarkV"></div><div class="pr-mid-ring"></div></div>
+                  <div class="pr-face pr-back"><div class="pr-mid-ring"></div></div>
+                  <div class="pr-face pr-left"><div class="pr-mid-ring"></div></div>
+                  <div class="pr-face pr-right"><div class="pr-mid-ring"></div></div>
+                </div>
+                <div class="pr-cone-3d">
+                  <div class="pr-cone-f c1"></div><div class="pr-cone-f c2"></div>
+                  <div class="pr-cone-f c3"></div><div class="pr-cone-f c4"></div>
+                </div>
+                <div class="pr-tip"></div>
               </div>
-              <div class="pr-cone"></div>
-              <div class="pr-tip"></div>
             </div>
           </div>
         </div>
@@ -1167,7 +1183,109 @@ function(t){t.__bidiEngine__=t.prototype.__bidiEngine__=function(t){var r,n,i,a,
     render();
   }
   ['cName','cPhone','cWeb','cAddr'].forEach(function (id) { $(id).addEventListener('input', saveBrand); });
-  $('cLogoFile').addEventListener('change', function (e) { var f = e.target.files[0]; if (!f || !/^image\//.test(f.type)) return; var r = new FileReader(); r.onload = function () { brand.logoData = r.result; saveBrand(); }; r.readAsDataURL(f); });
+  /* ---- Détourage automatique intelligent (flood-fill depuis les bords + anti-aliasing + auto-crop) ---- */
+  function removeBgDataUrl(dataUrl, cb) {
+    var im = new Image();
+    im.crossOrigin = 'anonymous';
+    im.onload = function () {
+      var w = im.naturalWidth, h = im.naturalHeight;
+      var maxDim = 900;
+      if (w > maxDim || h > maxDim) { var sc = maxDim / Math.max(w, h); w = Math.round(w * sc); h = Math.round(h * sc); }
+      var cv = document.createElement('canvas'); cv.width = w; cv.height = h;
+      var ctx = cv.getContext('2d'); ctx.drawImage(im, 0, 0, w, h);
+      var imgData;
+      try { imgData = ctx.getImageData(0, 0, w, h); } catch (err) { cb(dataUrl); return; }
+      var d = imgData.data;
+
+      /* Vérifier si déjà transparent aux coins */
+      var corners = [0, (w - 1) * 4, (h - 1) * w * 4, ((h - 1) * w + (w - 1)) * 4];
+      var transparentCorners = 0;
+      corners.forEach(function (idx) { if (d[idx + 3] < 40) transparentCorners++; });
+
+      if (transparentCorners < 3) {
+        /* Couleur de fond médiane des 4 coins */
+        var bgR = 0, bgG = 0, bgB = 0;
+        corners.forEach(function (idx) { bgR += d[idx]; bgG += d[idx + 1]; bgB += d[idx + 2]; });
+        bgR /= 4; bgG /= 4; bgB /= 4;
+
+        var visited = new Uint8Array(w * h);
+        var queue = [];
+        function colorDist(pos) {
+          var i = pos * 4;
+          var dr = d[i] - bgR, dg = d[i + 1] - bgG, db = d[i + 2] - bgB;
+          return Math.sqrt(dr * dr + dg * dg + db * db);
+        }
+        /* Amorcer sur tout le pourtour */
+        for (var x = 0; x < w; x++) { queue.push(x); queue.push((h - 1) * w + x); }
+        for (var y = 1; y < h - 1; y++) { queue.push(y * w); queue.push(y * w + (w - 1)); }
+
+        var head = 0;
+        while (head < queue.length) {
+          var pos = queue[head++];
+          if (visited[pos]) continue;
+          visited[pos] = 1;
+          var dist = colorDist(pos);
+          if (dist < 42) {
+            d[pos * 4 + 3] = 0;
+            var px = pos % w, py = (pos - px) / w;
+            if (px > 0 && !visited[pos - 1]) queue.push(pos - 1);
+            if (px < w - 1 && !visited[pos + 1]) queue.push(pos + 1);
+            if (py > 0 && !visited[pos - w]) queue.push(pos - w);
+            if (py < h - 1 && !visited[pos + w]) queue.push(pos + w);
+          } else if (dist < 78) {
+            /* Adoucissement anti-aliasing sur le bord */
+            d[pos * 4 + 3] = Math.round(d[pos * 4 + 3] * ((dist - 42) / 36));
+          }
+        }
+        ctx.putImageData(imgData, 0, 0);
+      }
+
+      /* Auto-crop des marges transparentes pour centrage parfait */
+      var minX = w, minY = h, maxX = 0, maxY = 0;
+      for (var yy = 0; yy < h; yy++) {
+        for (var xx = 0; xx < w; xx++) {
+          if (d[(yy * w + xx) * 4 + 3] > 20) {
+            if (xx < minX) minX = xx; if (xx > maxX) maxX = xx;
+            if (yy < minY) minY = yy; if (yy > maxY) maxY = yy;
+          }
+        }
+      }
+      if (maxX > minX && maxY > minY) {
+        var cw = maxX - minX + 1, ch = maxY - minY + 1;
+        var out = document.createElement('canvas'); out.width = cw; out.height = ch;
+        out.getContext('2d').drawImage(cv, minX, minY, cw, ch, 0, 0, cw, ch);
+        cb(out.toDataURL('image/png'));
+      } else {
+        cb(cv.toDataURL('image/png'));
+      }
+    };
+    im.onerror = function () { cb(dataUrl); };
+    im.src = dataUrl;
+  }
+
+  $('cLogoFile').addEventListener('change', function (e) {
+    var f = e.target.files[0]; if (!f || !/^image\//.test(f.type)) return;
+    var r = new FileReader();
+    r.onload = function () {
+      if ($('cAutoRemoveBg').checked) {
+        removeBgDataUrl(r.result, function (cleanUrl) {
+          brand.logoData = cleanUrl; saveBrand();
+          $('status').textContent = 'Logo importé et fond détouré automatiquement.';
+        });
+      } else {
+        brand.logoData = r.result; saveBrand();
+      }
+    };
+    r.readAsDataURL(f);
+  });
+  $('cRemoveBg').addEventListener('click', function () {
+    var src = brand.logoData || brand.logoUrl;
+    if (!src) { $('status').textContent = 'Importe d’abord un logo.'; return; }
+    removeBgDataUrl(src, function (cleanUrl) {
+      brand.logoData = cleanUrl; saveBrand();
+      $('status').textContent = 'Fond du logo supprimé et recadré proprement !';
+    });
+  });
   $('cLogoClear').addEventListener('click', function () { brand.logoData = ''; brand.logoUrl = ''; $('cLogoFile').value = ''; saveBrand(); });
 
   ['dPrimary','dAccent','dRectoBg','dVersoBg','dTitleCol','dTextCol'].forEach(function (id) {
