@@ -123,38 +123,85 @@ button:disabled { opacity:.6; cursor:progress; }
 .in-body { position:absolute; left:12mm; right:12mm; top:22mm; bottom:14mm; }
 .in-foot { position:absolute; left:12mm; right:12mm; bottom:5mm; display:flex; justify-content:space-between; font-size:7pt; color:#64748B; border-top:.25mm solid #E2E8F0; padding-top:2mm; }
 
-/* ---------- Mockup 3D Coffret (Carnet relié + Stylo assorti) ---------- */
+/* ---------- Mockup 3D Coffret Studio Réaliste (Carnet relié + Stylo métallique) ---------- */
 .wrap3d[hidden] { display:none !important; }
-.stage3d { position:relative; border-radius:14px; height:470px; display:flex; align-items:center; justify-content:center; overflow:hidden; user-select:none; touch-action:none; cursor:grab;
-  background:radial-gradient(ellipse at 48% 36%, #F8FAFC 0%, #DCE5F0 58%, #C3D0DF 100%);
+.stage3d { position:relative; border-radius:16px; height:500px; display:flex; align-items:center; justify-content:center; overflow:hidden; user-select:none; touch-action:none; cursor:grab;
+  background:
+    radial-gradient(ellipse at 32% 22%, rgba(255,255,255,.95) 0%, rgba(235,241,247,.88) 42%, rgba(203,213,225,.92) 100%);
+  box-shadow:inset 0 1px 0 rgba(255,255,255,.9), inset 0 -40px 70px rgba(15,23,42,.08);
 }
+.stage3d::before { content:''; position:absolute; left:0; right:0; bottom:0; height:115px; background:linear-gradient(180deg, rgba(148,163,184,0) 0%, rgba(148,163,184,.16) 100%); pointer-events:none; }
 .stage3d.dragging { cursor:grabbing; }
-.stage3d-scene { position:relative; width:100%; height:100%; display:flex; align-items:center; justify-content:center; gap:36px; perspective:1250px; }
+.stage3d-scene { position:relative; width:100%; height:100%; display:flex; align-items:center; justify-content:center; gap:44px; perspective:1300px; z-index:2; }
 
-/* Carnet 3D */
+/* Ombres studio réalistes sous le coffret */
+.book-floor-shadow { position:absolute; left:50%; bottom:-26px; width:240px; height:32px; transform:translateX(-50%) rotateX(82deg); border-radius:50%;
+  background:radial-gradient(ellipse, rgba(10,29,55,.42) 0%, rgba(10,29,55,.16) 52%, rgba(10,29,55,0) 76%); filter:blur(7px); pointer-events:none;
+}
+
+/* Carnet 3D relié réaliste (hardcover + grain + charnière + pages crème) */
 .book-rig { position:relative; transform-style:preserve-3d; transition:transform .55s cubic-bezier(.22,.8,.28,1); }
 .stage3d.dragging .book-rig, .stage3d.spinning .book-rig { transition:none; }
-.book-body { position:relative; width:236px; height:335px; transform-style:preserve-3d; }
-.book-face { position:absolute; inset:0; backface-visibility:hidden; -webkit-backface-visibility:hidden; border-radius:4px 12px 12px 4px; overflow:hidden; box-shadow:0 16px 34px rgba(10,29,55,.26); }
-.book-front { transform:translateZ(10px); }
-.book-back { transform:rotateY(180deg) translateZ(10px); border-radius:12px 4px 4px 12px; }
-.book-face .nb-page { transform:scale(0.422); transform-origin:0 0; pointer-events:none; }
-.book-gloss { position:absolute; inset:0; pointer-events:none; z-index:5; background:linear-gradient(115deg,rgba(255,255,255,0) 20%,rgba(255,255,255,.22) 48%,rgba(255,255,255,0) 74%); mix-blend-mode:screen; }
-/* Élastique de fermeture */
-.book-elastic { position:absolute; top:0; bottom:0; right:22px; width:10px; background:var(--blue); box-shadow:-2px 0 6px rgba(0,0,0,.28), inset 1px 0 0 rgba(255,255,255,.25); z-index:6; pointer-events:none; }
-/* Dos du carnet (tranche gauche) + pages blanches (tranche droite) */
-.book-spine { position:absolute; top:2px; bottom:2px; left:-10px; width:20px; background:linear-gradient(90deg, rgba(0,0,0,.35), rgba(255,255,255,.08) 45%, rgba(0,0,0,.2)), var(--navy); transform:rotateY(-90deg); border-radius:3px; }
-.book-pages { position:absolute; top:5px; bottom:5px; right:-9px; width:18px; background:repeating-linear-gradient(90deg, #F8FAFC 0px, #F8FAFC 1.5px, #CBD5E1 1.5px, #CBD5E1 2.4px); transform:rotateY(90deg); }
-.book-ribbon { position:absolute; bottom:-24px; left:68px; width:11px; height:28px; background:var(--blue); clip-path:polygon(0 0, 100% 0, 100% 100%, 50% 78%, 0 100%); transform:translateZ(0); filter:drop-shadow(0 4px 4px rgba(0,0,0,.25)); }
+.book-body { position:relative; width:246px; height:348px; transform-style:preserve-3d; }
+.book-face { position:absolute; inset:0; backface-visibility:hidden; -webkit-backface-visibility:hidden; border-radius:4px 14px 14px 4px; overflow:hidden;
+  box-shadow:0 22px 42px rgba(10,29,55,.28), 0 4px 10px rgba(10,29,55,.18), inset 0 0 0 1px rgba(255,255,255,.14);
+}
+.book-front { transform:translateZ(12px); }
+.book-back { transform:rotateY(180deg) translateZ(12px); border-radius:14px 4px 4px 14px; }
+.book-face .nb-page { transform:scale(0.44); transform-origin:0 0; pointer-events:none; }
+/* Texture simili-cuir + rainure de reliure + brillance directionnelle */
+.book-leather { position:absolute; inset:0; pointer-events:none; z-index:4; opacity:.09;
+  background-image:radial-gradient(rgba(0,0,0,.55) .6px, transparent .6px), radial-gradient(rgba(255,255,255,.45) .6px, transparent .6px);
+  background-size:3px 3px; background-position:0 0, 1.5px 1.5px;
+}
+.book-crease { position:absolute; top:0; bottom:0; left:15px; width:5px; pointer-events:none; z-index:5;
+  background:linear-gradient(90deg, rgba(0,0,0,.32) 0%, rgba(0,0,0,.06) 45%, rgba(255,255,255,.22) 65%, rgba(0,0,0,0) 100%);
+}
+.book-back .book-crease { left:auto; right:15px; transform:scaleX(-1); }
+.book-gloss { position:absolute; inset:0; pointer-events:none; z-index:6;
+  background:linear-gradient(118deg, rgba(255,255,255,.16) 0%, rgba(255,255,255,.04) 28%, rgba(255,255,255,.22) 48%, rgba(255,255,255,0) 64%, rgba(0,0,0,.14) 100%);
+  mix-blend-mode:soft-light;
+}
+/* Élastique tissé réaliste */
+.book-elastic { position:absolute; top:-1px; bottom:-1px; right:22px; width:11px; z-index:7; pointer-events:none;
+  background:
+    repeating-linear-gradient(45deg, rgba(255,255,255,.12) 0px, rgba(255,255,255,.12) 1.5px, transparent 1.5px, transparent 3.5px),
+    linear-gradient(90deg, rgba(0,0,0,.22) 0%, rgba(255,255,255,.18) 35%, rgba(0,0,0,.28) 100%),
+    var(--blue);
+  box-shadow:-3px 0 7px rgba(0,0,0,.32), 1px 0 2px rgba(0,0,0,.2);
+}
+/* Dos arrondi rigide + tranche de 120 pages crème (retrait hardcover réaliste) */
+.book-spine { position:absolute; top:1px; bottom:1px; left:-12px; width:24px; transform:rotateY(-90deg); border-radius:4px;
+  background:linear-gradient(90deg, rgba(0,0,0,.45) 0%, rgba(255,255,255,.16) 35%, rgba(0,0,0,.1) 68%, rgba(0,0,0,.38) 100%), var(--navy);
+  box-shadow:inset 0 2px 4px rgba(255,255,255,.15);
+}
+.book-pages { position:absolute; top:5px; bottom:5px; right:-10px; width:20px; transform:rotateY(90deg);
+  background:
+    linear-gradient(180deg, rgba(0,0,0,.16) 0%, rgba(0,0,0,0) 6%, rgba(0,0,0,0) 94%, rgba(0,0,0,.18) 100%),
+    repeating-linear-gradient(90deg, #FBF9F5 0px, #FBF9F5 1.3px, #D6D3CD 1.3px, #D6D3CD 2.1px);
+  box-shadow:inset 0 0 6px rgba(15,23,42,.22);
+}
+.book-pages-top { position:absolute; left:6px; right:4px; top:-10px; height:20px; transform:rotateX(90deg);
+  background:repeating-linear-gradient(180deg, #FBF9F5 0px, #FBF9F5 1.3px, #D6D3CD 1.3px, #D6D3CD 2.1px);
+}
+.book-pages-bot { position:absolute; left:6px; right:4px; bottom:-10px; height:20px; transform:rotateX(-90deg);
+  background:repeating-linear-gradient(180deg, #FBF9F5 0px, #FBF9F5 1.3px, #D6D3CD 1.3px, #D6D3CD 2.1px);
+}
+.book-ribbon { position:absolute; bottom:-28px; left:66px; width:12px; height:34px; z-index:1;
+  background:linear-gradient(90deg, rgba(0,0,0,.22), rgba(255,255,255,.25) 45%, rgba(0,0,0,.22)), var(--blue);
+  clip-path:polygon(0 0, 100% 0, 100% 100%, 50% 78%, 0 100%); transform:translateZ(0);
+  filter:drop-shadow(0 5px 5px rgba(10,29,55,.28));
+}
 
-/* Stylo corporate réaliste posé à côté */
-.pen-wrap { position:relative; width:64px; height:320px; display:flex; align-items:center; justify-content:center; transform:rotate(5deg); filter:drop-shadow(10px 14px 16px rgba(10,29,55,.26)); }
-.pen-svg { width:64px; height:320px; display:block; }
+/* Stylo corporate métallique réaliste posé en studio */
+.pen-stage { position:relative; width:82px; height:360px; display:flex; align-items:center; justify-content:center; transform:rotate(6deg); }
+.pen-shadow { position:absolute; left:28px; top:22px; width:28px; height:322px; border-radius:20px; background:rgba(10,29,55,.24); filter:blur(10px); transform:translateX(8px) translateY(8px); pointer-events:none; }
+.pen-svg { position:relative; z-index:2; width:82px; height:360px; display:block; }
 
 .ctrl3d { display:flex; align-items:center; justify-content:center; gap:10px; margin-top:12px; flex-wrap:wrap; }
 .ctrl3d button { min-height:36px; padding:0 15px; border-radius:9px; font-size:12.5px; font-weight:700; background:#fff; color:var(--navy); border:1px solid #C3CEDA; }
 .ctrl3d button.on { background:var(--blue); color:#fff; border-color:var(--blue); }
-@media (max-width:760px) { .stage3d { height:410px; } .book-body { transform:scale(.82); } .pen-wrap { transform:scale(.82) rotate(5deg); } .stage3d-scene { gap:12px; } }
+@media (max-width:760px) { .stage3d { height:420px; } .book-body { transform:scale(.78); } .pen-stage { transform:scale(.78) rotate(6deg); } .stage3d-scene { gap:8px; } }
 
 @page { size:A5 portrait; margin:0; }
 @media print {
@@ -247,10 +294,18 @@ button:disabled { opacity:.6; cursor:progress; }
 
     <div id="panelPen" role="tabpanel" hidden>
       <h2>Personnalisation du stylo</h2>
-      <div class="field"><label for="iPenText">Texte gravé sur le corps du stylo</label><input type="text" id="iPenText" placeholder="Ex. Nom entreprise ou téléphone"></div>
+      <div class="field"><label for="iPenText">Texte gravé sur le corps du stylo</label><input type="text" id="iPenText" placeholder="Ex. Nom entreprise ou site web"></div>
+      <div class="field">
+        <label for="iPenMark">Affichage sur le stylo</label>
+        <select id="iPenMark">
+          <option value="both">Logo + Texte gravé</option>
+          <option value="logo">Logo uniquement</option>
+          <option value="text">Texte uniquement</option>
+        </select>
+      </div>
       <div class="row">
         <div class="field">
-          <label for="iPenFinish">Finition métal (clip &amp; pointe)</label>
+          <label for="iPenFinish">Finition métal</label>
           <select id="iPenFinish">
             <option value="chrome">Chrome argenté</option>
             <option value="gold">Or brossé</option>
@@ -262,7 +317,10 @@ button:disabled { opacity:.6; cursor:progress; }
           <input type="color" id="iPenColor" value="#0A1D37" style="width:100%;height:40px;padding:3px;border:1px solid #C3CEDA;border-radius:9px;background:#fff;cursor:pointer">
         </div>
       </div>
-      <div class="tip">Le stylo s'actualise en temps réel à côté du carnet dans la vue <b>Mockup 3D Coffret</b>.</div>
+      <label style="display:flex;align-items:center;gap:7px;font-size:12px;color:#334155;margin-bottom:10px;cursor:pointer">
+        <input type="checkbox" id="iPenLogoWhite" checked> Passer le logo en blanc sur corps sombre (effet gravure laser)
+      </label>
+      <div class="tip">Le stylo et son marquage (logo + gravure) s'actualisent en temps réel dans le <b>Mockup 3D Coffret</b>.</div>
     </div>
 
     <div class="actions">
@@ -285,17 +343,21 @@ button:disabled { opacity:.6; cursor:progress; }
       <div class="stage3d" id="stage3d">
         <div class="stage3d-scene">
           <div class="book-rig" id="rig3d">
+            <div class="book-floor-shadow"></div>
             <div class="book-body">
               <div class="book-ribbon"></div>
               <div class="book-spine"></div>
               <div class="book-pages"></div>
-              <div class="book-face book-front" id="bookFront"><div class="book-elastic"></div><div class="book-gloss"></div></div>
-              <div class="book-face book-back" id="bookBack"><div class="book-gloss"></div></div>
+              <div class="book-pages-top"></div>
+              <div class="book-pages-bot"></div>
+              <div class="book-face book-front" id="bookFront"><div class="book-leather"></div><div class="book-crease"></div><div class="book-elastic"></div><div class="book-gloss"></div></div>
+              <div class="book-face book-back" id="bookBack"><div class="book-leather"></div><div class="book-crease"></div><div class="book-gloss"></div></div>
             </div>
           </div>
-          <!-- Stylo corporate réaliste -->
-          <div class="pen-wrap" aria-label="Aperçu du stylo corporate">
-            <svg class="pen-svg" id="penSvg" viewBox="0 0 64 320" xmlns="http://www.w3.org/2000/svg"></svg>
+          <!-- Stylo corporate métallique réaliste -->
+          <div class="pen-stage" aria-label="Aperçu du stylo corporate">
+            <div class="pen-shadow"></div>
+            <svg class="pen-svg" id="penSvg" viewBox="0 0 82 360" xmlns="http://www.w3.org/2000/svg"></svg>
           </div>
         </div>
       </div>
@@ -824,31 +886,94 @@ function(t){t.__bidiEngine__=t.prototype.__bidiEngine__=function(t){var r,n,i,a,
   function renderPen() {
     var bodyCol = $('iPenColor').value || getCols().primary;
     var fin = $('iPenFinish').value;
-    var m1 = '#F8FAFC', m2 = '#94A3B8', m3 = '#475569';
-    if (fin === 'gold') { m1 = '#FEF3C7'; m2 = '#D97706'; m3 = '#92400E'; }
-    if (fin === 'black') { m1 = '#475569'; m2 = '#1E293B'; m3 = '#0F172A'; }
-    var penTxt = ($('iPenText').value.trim() || brand.name || 'VOTRE MARQUE').replace(/[<>&"]/g, '');
-    var txtCol = isDarkHex(bodyCol) ? '#FFFFFF' : '#0F172A';
+    var markMode = $('iPenMark').value;
+    var mHi = '#FFFFFF', mMid = '#CBD5E1', mDark = '#64748B', mDeep = '#334155';
+    if (fin === 'gold') { mHi = '#FEF9C3'; mMid = '#F59E0B'; mDark = '#B45309'; mDeep = '#78350F'; }
+    if (fin === 'black') { mHi = '#64748B'; mMid = '#334155'; mDark = '#1E293B'; mDeep = '#090D16'; }
+
+    var darkBody = isDarkHex(bodyCol);
+    var txtCol = darkBody ? '#F8FAFC' : '#0F172A';
+    var penTxt = ($('iPenText').value.trim() || brand.name || '').replace(/[<>&"]/g, '');
+    var customLogo = brand.logoData || brand.logoUrl;
+    var logoSrc = customLogo || defaultLogoSvg(brand.name || 'LOGO', darkBody ? '#ffffff' : '#0A1D37', getCols().accent);
+    var useWhiteFilter = !!(customLogo && darkBody && $('iPenLogoWhite').checked);
+
+    var showLogo = (markMode === 'both' || markMode === 'logo');
+    var showText = (markMode === 'both' || markMode === 'text') && !!penTxt;
+
+    /* Positionnement précis du logo et du texte le long du cylindre (x=27..53, centre x=40, y=54..186) */
+    var markSvg = '';
+    if (showLogo && showText) {
+      markSvg =
+        '<g transform="translate(40,86) rotate(90)">' +
+          '<image href="' + logoSrc + '" x="-22" y="-9.5" width="44" height="19" preserveAspectRatio="xMidYMid meet"' + (useWhiteFilter ? ' filter="url(#penWhiteF)"' : '') + '/>' +
+        '</g>' +
+        '<text transform="translate(40,148) rotate(90)" text-anchor="middle" fill="' + txtCol + '" font-family="Montserrat,Arial,sans-serif" font-size="7.2" font-weight="700" letter-spacing="1.2" opacity=".92">' + penTxt.slice(0,18) + '</text>';
+    } else if (showLogo) {
+      markSvg =
+        '<g transform="translate(40,122) rotate(90)">' +
+          '<image href="' + logoSrc + '" x="-34" y="-10" width="68" height="20" preserveAspectRatio="xMidYMid meet"' + (useWhiteFilter ? ' filter="url(#penWhiteF)"' : '') + '/>' +
+        '</g>';
+    } else if (showText) {
+      markSvg =
+        '<text transform="translate(40,122) rotate(90)" text-anchor="middle" fill="' + txtCol + '" font-family="Montserrat,Arial,sans-serif" font-size="8.2" font-weight="800" letter-spacing="1.6" opacity=".94">' + penTxt.slice(0,22) + '</text>';
+    }
+
     $('penSvg').innerHTML =
       '<defs>' +
-        '<linearGradient id="penBodyG" x1="0" y1="0" x2="1" y2="0"><stop offset="0%" stop-color="' + bodyCol + '"/><stop offset="32%" stop-color="' + bodyCol + '" stop-opacity=".82"/><stop offset="48%" stop-color="#ffffff" stop-opacity=".28"/><stop offset="65%" stop-color="' + bodyCol + '"/><stop offset="100%" stop-color="#000000" stop-opacity=".45"/></linearGradient>' +
-        '<linearGradient id="penMetal" x1="0" y1="0" x2="1" y2="0"><stop offset="0%" stop-color="' + m2 + '"/><stop offset="38%" stop-color="' + m1 + '"/><stop offset="72%" stop-color="' + m2 + '"/><stop offset="100%" stop-color="' + m3 + '"/></linearGradient>' +
+        '<linearGradient id="penCyl" x1="0" y1="0" x2="1" y2="0">' +
+          '<stop offset="0%" stop-color="#000000" stop-opacity=".38"/>' +
+          '<stop offset="18%" stop-color="#FFFFFF" stop-opacity=".14"/>' +
+          '<stop offset="34%" stop-color="#FFFFFF" stop-opacity=".42"/>' +
+          '<stop offset="46%" stop-color="#FFFFFF" stop-opacity=".08"/>' +
+          '<stop offset="76%" stop-color="#000000" stop-opacity=".18"/>' +
+          '<stop offset="92%" stop-color="#000000" stop-opacity=".48"/>' +
+          '<stop offset="100%" stop-color="#FFFFFF" stop-opacity=".16"/>' +
+        '</linearGradient>' +
+        '<linearGradient id="penMetal" x1="0" y1="0" x2="1" y2="0">' +
+          '<stop offset="0%" stop-color="' + mDark + '"/>' +
+          '<stop offset="28%" stop-color="' + mHi + '"/>' +
+          '<stop offset="52%" stop-color="' + mMid + '"/>' +
+          '<stop offset="82%" stop-color="' + mDark + '"/>' +
+          '<stop offset="100%" stop-color="' + mDeep + '"/>' +
+        '</linearGradient>' +
+        '<linearGradient id="penClipG" x1="0" y1="0" x2="1" y2="0">' +
+          '<stop offset="0%" stop-color="' + mHi + '"/>' +
+          '<stop offset="55%" stop-color="' + mMid + '"/>' +
+          '<stop offset="100%" stop-color="' + mDeep + '"/>' +
+        '</linearGradient>' +
+        '<filter id="penWhiteF"><feColorMatrix type="matrix" values="0 0 0 0 1  0 0 0 0 1  0 0 0 0 1  0 0 0 0.95 0"/></filter>' +
+        '<clipPath id="barrelClip"><rect x="27" y="42" width="26" height="240" rx="4"/></clipPath>' +
       '</defs>' +
-      /* Poussoir haut */
-      '<rect x="26" y="8" width="12" height="16" rx="4" fill="url(#penMetal)"/>' +
-      '<rect x="22" y="22" width="20" height="8" rx="2" fill="url(#penMetal)"/>' +
-      /* Corps cylindrique principal */
-      '<rect x="21" y="30" width="22" height="222" rx="3" fill="' + bodyCol + '"/>' +
-      '<rect x="21" y="30" width="22" height="222" rx="3" fill="url(#penBodyG)"/>' +
-      /* Bague centrale métallique */
-      '<rect x="20.5" y="162" width="23" height="6" rx="1" fill="url(#penMetal)"/>' +
-      /* Clip métallique latéral */
-      '<path d="M42,32 L49,32 C51,32 52,34 52,37 L52,118 C52,122 49,124 46,124 L43,124 L43,38 Z" fill="url(#penMetal)"/>' +
-      /* Pointe conique + bille */
-      '<polygon points="21,252 43,252 35,296 29,296" fill="url(#penMetal)"/>' +
-      '<polygon points="29,296 35,296 32,308" fill="#1E293B"/>' +
-      /* Gravure du texte sur le corps */
-      '<text transform="translate(32,102) rotate(90)" text-anchor="middle" fill="' + txtCol + '" font-family="Montserrat,Arial,sans-serif" font-size="8.5" font-weight="800" letter-spacing="1.6" opacity=".92">' + penTxt.slice(0,22) + '</text>';
+      /* Poussoir ergonomique biseauté */
+      '<path d="M33,12 C33,8 47,8 47,12 L48,26 L32,26 Z" fill="url(#penMetal)"/>' +
+      '<rect x="30" y="25" width="20" height="4" rx="1.5" fill="' + mDeep + '" opacity=".55"/>' +
+      '<path d="M29,28 L51,28 L53,42 L27,42 Z" fill="url(#penMetal)"/>' +
+      /* Corps cylindrique laqué principal */
+      '<rect x="27" y="42" width="26" height="240" rx="3" fill="' + bodyCol + '"/>' +
+      /* Marquage logo + texte gravé */
+      '<g clip-path="url(#barrelClip)">' + markSvg + '</g>' +
+      /* Reflet spéculaire 3D cylindrique par-dessus le marquage */
+      '<rect x="27" y="42" width="26" height="240" rx="3" fill="url(#penCyl)" pointer-events="none"/>' +
+      /* Double bague centrale chromée avec micro-ombres */
+      '<rect x="26.5" y="191" width="27" height="1.5" fill="#000000" opacity=".35"/>' +
+      '<rect x="26.2" y="192.5" width="27.6" height="6.5" rx="1" fill="url(#penMetal)"/>' +
+      '<rect x="26.5" y="199" width="27" height="1.8" fill="#000000" opacity=".3"/>' +
+      '<rect x="26.4" y="201" width="27.2" height="2.4" rx=".8" fill="url(#penMetal)"/>' +
+      /* Zone de grip satinée basse (subtiles stries) */
+      '<g opacity=".18" stroke="#000000" stroke-width="1">' +
+        '<line x1="28" y1="216" x2="52" y2="216"/><line x1="28" y1="221" x2="52" y2="221"/><line x1="28" y1="226" x2="52" y2="226"/><line x1="28" y1="231" x2="52" y2="231"/>' +
+        '<line x1="28" y1="236" x2="52" y2="236"/><line x1="28" y1="241" x2="52" y2="241"/><line x1="28" y1="246" x2="52" y2="246"/><line x1="28" y1="251" x2="52" y2="251"/>' +
+      '</g>' +
+      /* Ombre portée du clip sur le corps du stylo */
+      '<path d="M52,38 L56,42 L56,144 C56,149 52,152 48,152 L48,42 Z" fill="#000000" opacity=".28"/>' +
+      /* Clip métallique sculpté */
+      '<path d="M51,33 L60,33 C63,33 65,36 65,40 L63,138 C63,144 59,147 55.5,147 C53,147 52,145 52,142 L52,135 C55,134 57,131 57,126 L57,41 L51,41 Z" fill="url(#penClipG)" stroke="' + mDeep + '" stroke-width=".4"/>' +
+      /* Cône métallique poli + collerette + bille */
+      '<rect x="27" y="280" width="26" height="3.5" fill="url(#penMetal)"/>' +
+      '<polygon points="27,283.5 53,283.5 44.5,332 35.5,332" fill="url(#penMetal)"/>' +
+      '<polygon points="35.5,332 44.5,332 42,344 38,344" fill="' + mDeep + '"/>' +
+      '<circle cx="40" cy="346.5" r="2.6" fill="#0F172A"/>';
   }
 
   function renderInnerPage() {
@@ -908,12 +1033,13 @@ function(t){t.__bidiEngine__=t.prototype.__bidiEngine__=function(t){var r,n,i,a,
   var rot = { x: 8, y: -22 }, drag3d = null, spinId = null;
   function sync3d() {
     if (!is3d) return;
-    var el = bookF.querySelector('.book-elastic'), gf = bookF.querySelector('.book-gloss'), gb = bookB.querySelector('.book-gloss');
+    var lf = bookF.querySelector('.book-leather'), crf = bookF.querySelector('.book-crease'), el = bookF.querySelector('.book-elastic'), gf = bookF.querySelector('.book-gloss');
+    var lb = bookB.querySelector('.book-leather'), crb = bookB.querySelector('.book-crease'), gb = bookB.querySelector('.book-gloss');
     bookF.innerHTML = ''; bookB.innerHTML = '';
     var cf = $('nbRecto').cloneNode(true); cf.removeAttribute('id');
     var cb = $('nbVerso').cloneNode(true); cb.removeAttribute('id');
-    bookF.appendChild(cf); bookF.appendChild(el); bookF.appendChild(gf);
-    bookB.appendChild(cb); bookB.appendChild(gb);
+    bookF.appendChild(cf); bookF.appendChild(lf); bookF.appendChild(crf); bookF.appendChild(el); bookF.appendChild(gf);
+    bookB.appendChild(cb); bookB.appendChild(lb); bookB.appendChild(crb); bookB.appendChild(gb);
   }
   function apply3d() {
     rig3d.style.transform = 'rotateX(' + rot.x.toFixed(1) + 'deg) rotateY(' + rot.y.toFixed(1) + 'deg)';
@@ -973,7 +1099,7 @@ function(t){t.__bidiEngine__=t.prototype.__bidiEngine__=function(t){var r,n,i,a,
       fillColInputs(); render();
     });
   });
-  ['iBookTitle','iBookSub','iEdition','iPageType','iPenText','iPenFinish','iPenColor'].forEach(function (id) { $(id).addEventListener('input', render); $(id).addEventListener('change', render); });
+  ['iBookTitle','iBookSub','iEdition','iPageType','iPenText','iPenMark','iPenFinish','iPenColor','iPenLogoWhite'].forEach(function (id) { $(id).addEventListener('input', render); $(id).addEventListener('change', render); });
 
   /* ---- Export PDF A5 & Impression ---- */
   var snap = $('snap');
