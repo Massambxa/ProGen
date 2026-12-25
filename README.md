@@ -20,8 +20,17 @@
    - Export **PDF imprimeur (85 × 55 mm, 600 dpi)** et **Planche A4 (10 cartes recto-verso avec traits de coupe)**.
 
 3. **Générateur de Signatures E-mail (`signature.html`)**
-   - Signature HTML en tableaux compatible **Outlook (Windows/Mac)**, **Gmail** et **Apple Mail**.
+   - Signature HTML en tableaux compatible **Outlook (Windows/Mac)**, **Gmail** et **Apple Mail** (3 styles).
    - Copie riche en 1 clic (`Copier la signature`) et export `.html`.
+
+4. **Générateur de Calendriers Clients (`calendrier.html`)**
+   - Mode **Annuel (12 mois A4 paysage)** ou **Mensuel chevalet de bureau (12 pages PDF)**.
+   - Jours fériés configurables (Sénégal, France, Aucun), 4 styles, couleurs par design et **Mockup 3D Chevalet** à spirale.
+
+5. **Générateur de Carnet / Bloc-notes & Stylo (`carnet-stylo.html`)**
+   - Couverture A5 recto-verso (4 styles + couleurs par design) et pages intérieures personnalisables (lignées, quadrillées 5×5, pointillées, blanches).
+   - **Stylo publicitaire assorti** (gravure personnalisée, finition chrome/or/noir, couleur du corps) présenté dans un **Mockup 3D Coffret**.
+   - Export **PDF A5 imprimeur** (3 pages : recto, verso, page intérieure).
 
 ## Personnalisation multi-entreprises
 
