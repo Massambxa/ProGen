@@ -97,18 +97,30 @@ button:disabled { opacity:.6; cursor:progress; }
 .h { font-family:'Montserrat',sans-serif; }
 .nb-bg-svg { left:0; top:0; width:148mm; height:210mm; pointer-events:none; }
 .nb-page .bg-layer { display:none; }
-.nb-page[data-tpl="industrial"] .bg-industrial { display:block; }
-.nb-page[data-tpl="clean"] .bg-clean { display:block; }
+.nb-page[data-tpl="editorial"] .bg-editorial { display:block; }
+.nb-page[data-tpl="minimal"] .bg-minimal { display:block; }
+.nb-page[data-tpl="bicolor"] .bg-bicolor { display:block; }
 .nb-page[data-tpl="dark"] .bg-dark { display:block; }
-.nb-page[data-tpl="geo"] .bg-geo { display:block; }
 
-.nb-logo-box { left:24mm; top:38mm; width:100mm; height:36mm; display:flex; align-items:center; justify-content:center; }
+.nb-logo-box { left:24mm; top:30mm; width:100mm; height:34mm; display:flex; align-items:center; justify-content:center; }
 .nb-logo-box img { max-width:100%; max-height:100%; object-fit:contain; display:block; }
-.nb-title-wrap { left:16mm; right:16mm; top:94mm; text-align:center; }
-.nb-title { font:800 22pt 'Montserrat',sans-serif; letter-spacing:1.4pt; text-transform:uppercase; color:var(--title-color); line-height:1.15; }
-.nb-rule { width:26mm; height:1.2mm; background:var(--blue); margin:5mm auto; }
-.nb-sub { font:600 10.5pt 'Montserrat',sans-serif; letter-spacing:1.8pt; text-transform:uppercase; color:var(--blue); }
-.nb-edition { left:16mm; right:16mm; bottom:18mm; text-align:center; font:700 8.5pt 'Montserrat',sans-serif; letter-spacing:2pt; text-transform:uppercase; color:var(--text-color); opacity:.85; }
+.nb-logo-pill { background:#ffffff; padding:3.5mm 6mm; border-radius:3.5mm; box-shadow:0 2mm 6mm rgba(10,29,55,.18); }
+.logo-white { filter:brightness(0) invert(1); }
+.nb-title-wrap { left:16mm; right:16mm; top:86mm; text-align:center; }
+.nb-title { font:800 20pt 'Montserrat',sans-serif; letter-spacing:1.6pt; text-transform:uppercase; color:var(--title-color); line-height:1.15; }
+.nb-rule { width:22mm; height:1mm; background:var(--blue); margin:4.5mm auto; border-radius:2mm; }
+.nb-sub { font:600 9.5pt 'Montserrat',sans-serif; letter-spacing:1.8pt; text-transform:uppercase; color:var(--blue); }
+.nb-edition { left:16mm; right:16mm; bottom:15mm; text-align:center; font:700 8pt 'Montserrat',sans-serif; letter-spacing:2.2pt; text-transform:uppercase; color:var(--text-color); opacity:.85; }
+
+/* Ajustements spécifiques par design tendance */
+.nb-page[data-tpl="editorial"] .nb-logo-box { top:22mm; height:28mm; }
+.nb-page[data-tpl="editorial"] .nb-title-wrap { top:82mm; padding:9mm 6mm; }
+.nb-page[data-tpl="editorial"] .nb-title { color:var(--navy); font-size:18pt; }
+.nb-page[data-tpl="editorial"] .nb-sub { color:var(--blue); }
+.nb-page[data-tpl="bicolor"] .nb-logo-box { top:32mm; height:36mm; }
+.nb-page[data-tpl="bicolor"] .nb-title-wrap { top:136mm; }
+.nb-page[data-tpl="bicolor"] .nb-title { color:var(--navy); font-size:17.5pt; }
+.nb-page[data-tpl="bicolor"] .nb-edition { color:#64748B; bottom:10mm; }
 
 /* Verso couverture */
 .nb-v-logo { left:44mm; top:68mm; width:60mm; height:24mm; display:flex; align-items:center; justify-content:center; }
@@ -193,10 +205,15 @@ button:disabled { opacity:.6; cursor:progress; }
   filter:drop-shadow(0 5px 5px rgba(10,29,55,.28));
 }
 
-/* Stylo corporate métallique réaliste posé en studio */
-.pen-stage { position:relative; width:82px; height:360px; display:flex; align-items:center; justify-content:center; transform:rotate(6deg); }
-.pen-shadow { position:absolute; left:28px; top:22px; width:28px; height:322px; border-radius:20px; background:rgba(10,29,55,.24); filter:blur(10px); transform:translateX(8px) translateY(8px); pointer-events:none; }
-.pen-svg { position:relative; z-index:2; width:82px; height:360px; display:block; }
+/* Stylo corporate design moderne posé en studio (fuselé + élégant) */
+.pen-stage { position:relative; width:96px; height:366px; display:flex; align-items:center; justify-content:center; transform:rotate(8deg); }
+.pen-shadow { position:absolute; left:36px; top:26px; width:24px; height:324px; border-radius:20px; background:rgba(10,29,55,.22); filter:blur(11px); transform:translateX(10px) translateY(10px); pointer-events:none; }
+.pen-svg { position:relative; z-index:2; width:96px; height:366px; display:block; }
+
+/* Gros plan horizontal du stylo sous la scène 3D (pour admirer le logo & gravure) */
+.pen-closeup { margin-top:12px; background:linear-gradient(135deg, #FFFFFF 0%, #F1F5F9 100%); border:1px solid var(--line); border-radius:14px; padding:12px 18px; display:flex; flex-direction:column; align-items:center; gap:4px; }
+.pen-closeup-lbl { font:800 10px 'Montserrat',sans-serif; letter-spacing:1.8px; text-transform:uppercase; color:var(--muted); align-self:flex-start; }
+.pen-closeup svg { width:100%; max-width:480px; height:76px; display:block; filter:drop-shadow(0 8px 12px rgba(10,29,55,.16)); }
 
 .ctrl3d { display:flex; align-items:center; justify-content:center; gap:10px; margin-top:12px; flex-wrap:wrap; }
 .ctrl3d button { min-height:36px; padding:0 15px; border-radius:9px; font-size:12.5px; font-weight:700; background:#fff; color:var(--navy); border:1px solid #C3CEDA; }
@@ -255,10 +272,19 @@ button:disabled { opacity:.6; cursor:progress; }
     <div id="panelBook" role="tabpanel">
       <h2>Style de couverture</h2>
       <div class="tpl-picker">
-        <button type="button" class="tpl-btn" data-set-tpl="industrial" aria-pressed="true"><span class="tpl-thumb" style="background:linear-gradient(135deg,var(--navy) 70%,var(--blue) 71%)"></span>Industriel</button>
-        <button type="button" class="tpl-btn" data-set-tpl="clean" aria-pressed="false"><span class="tpl-thumb" style="background:#fff;border-left:4px solid var(--blue)"></span>Épuré</button>
-        <button type="button" class="tpl-btn" data-set-tpl="dark" aria-pressed="false"><span class="tpl-thumb" style="background:var(--navy);border-bottom:3px solid var(--blue)"></span>Dark Luxe</button>
-        <button type="button" class="tpl-btn" data-set-tpl="geo" aria-pressed="false"><span class="tpl-thumb" style="background:linear-gradient(180deg,var(--navy) 45%,var(--blue) 52%,#fff 53%)"></span>Géo</button>
+        <button type="button" class="tpl-btn" data-set-tpl="editorial" aria-pressed="true"><span class="tpl-thumb" style="background:linear-gradient(180deg,var(--navy) 34%,#fff 35%,#fff 66%,var(--navy) 67%)"></span>Éditorial</button>
+        <button type="button" class="tpl-btn" data-set-tpl="minimal" aria-pressed="false"><span class="tpl-thumb" style="background:#FAF8F5;border-bottom:3px solid var(--blue)"></span>Soft Chic</button>
+        <button type="button" class="tpl-btn" data-set-tpl="bicolor" aria-pressed="false"><span class="tpl-thumb" style="background:linear-gradient(180deg,var(--navy) 56%,var(--blue) 60%,#fff 61%)"></span>Bicolore</button>
+        <button type="button" class="tpl-btn" data-set-tpl="dark" aria-pressed="false"><span class="tpl-thumb" style="background:var(--navy);border:2px solid var(--blue)"></span>Atelier</button>
+      </div>
+
+      <div class="field">
+        <label for="iBookLogoStyle">Intégration du logo sur le carnet</label>
+        <select id="iBookLogoStyle">
+          <option value="auto">Automatique (couleur d'origine)</option>
+          <option value="white">Blanc gravé (sur fond sombre)</option>
+          <option value="pill">Badge blanc arrondi (idéal logo fond blanc)</option>
+        </select>
       </div>
 
       <details class="brand-cfg">
@@ -307,9 +333,10 @@ button:disabled { opacity:.6; cursor:progress; }
         <div class="field">
           <label for="iPenFinish">Finition métal</label>
           <select id="iPenFinish">
-            <option value="chrome">Chrome argenté</option>
+            <option value="rosegold">Or Rose / Champagne</option>
+            <option value="chrome">Chrome satiné</option>
             <option value="gold">Or brossé</option>
-            <option value="black">Noir mat</option>
+            <option value="black">Noir mat luxe</option>
           </select>
         </div>
         <div class="field">
@@ -317,10 +344,15 @@ button:disabled { opacity:.6; cursor:progress; }
           <input type="color" id="iPenColor" value="#0A1D37" style="width:100%;height:40px;padding:3px;border:1px solid #C3CEDA;border-radius:9px;background:#fff;cursor:pointer">
         </div>
       </div>
-      <label style="display:flex;align-items:center;gap:7px;font-size:12px;color:#334155;margin-bottom:10px;cursor:pointer">
-        <input type="checkbox" id="iPenLogoWhite" checked> Passer le logo en blanc sur corps sombre (effet gravure laser)
-      </label>
-      <div class="tip">Le stylo et son marquage (logo + gravure) s'actualisent en temps réel dans le <b>Mockup 3D Coffret</b>.</div>
+      <div class="field">
+        <label for="iPenLogoStyle">Style du logo sur le stylo</label>
+        <select id="iPenLogoStyle">
+          <option value="white">Blanc gravure laser (corps sombre)</option>
+          <option value="orig">Couleur d'origine</option>
+          <option value="pill">Pastille blanche élégante</option>
+        </select>
+      </div>
+      <div class="tip">Regarde aussi le <b>gros plan horizontal du stylo</b> sous le coffret 3D pour vérifier la netteté du logo !</div>
     </div>
 
     <div class="actions">
@@ -354,10 +386,10 @@ button:disabled { opacity:.6; cursor:progress; }
               <div class="book-face book-back" id="bookBack"><div class="book-leather"></div><div class="book-crease"></div><div class="book-gloss"></div></div>
             </div>
           </div>
-          <!-- Stylo corporate métallique réaliste -->
+          <!-- Stylo corporate design fuselé -->
           <div class="pen-stage" aria-label="Aperçu du stylo corporate">
             <div class="pen-shadow"></div>
-            <svg class="pen-svg" id="penSvg" viewBox="0 0 82 360" xmlns="http://www.w3.org/2000/svg"></svg>
+            <svg class="pen-svg" id="penSvg" viewBox="0 0 96 366" xmlns="http://www.w3.org/2000/svg"></svg>
           </div>
         </div>
       </div>
@@ -366,25 +398,39 @@ button:disabled { opacity:.6; cursor:progress; }
         <button type="button" id="c3dBack">Vue Verso</button>
         <button type="button" id="c3dSpin">Rotation auto</button>
       </div>
+      <div class="pen-closeup">
+        <span class="pen-closeup-lbl">Gros plan du stylo gravé</span>
+        <svg id="penHorizSvg" viewBox="0 0 480 80" xmlns="http://www.w3.org/2000/svg"></svg>
+      </div>
     </div>
 
     <div class="stage offscreen" id="stage2d">
       <div class="face"><span class="fl">COUVERTURE RECTO</span><div class="nb-scaler">
-        <div class="nb-page" id="nbRecto" data-tpl="industrial">
-          <svg class="abs nb-bg-svg bg-layer bg-industrial" viewBox="0 0 148 210" preserveAspectRatio="none">
-            <polygon class="svg-accent" points="0,176 148,158 148,166 0,184" fill="#0E85CC"/>
-            <g class="stripe-nb"></g>
+        <div class="nb-page" id="nbRecto" data-tpl="editorial">
+          <!-- Design 1 : Éditorial (ceinture papier blanche élégante + filets) -->
+          <svg class="abs nb-bg-svg bg-layer bg-editorial" viewBox="0 0 148 210" preserveAspectRatio="none">
+            <rect x="0" y="76" width="148" height="58" fill="#FFFFFF" opacity=".97"/>
+            <rect class="svg-accent" x="0" y="74.5" width="148" height="1.8" fill="#0E85CC"/>
+            <rect class="svg-accent" x="0" y="134" width="148" height="1.8" fill="#0E85CC"/>
+            <circle class="svg-accent" cx="136" cy="18" r="24" fill="#0E85CC" opacity=".12"/>
           </svg>
-          <svg class="abs nb-bg-svg bg-layer bg-clean" viewBox="0 0 148 210" preserveAspectRatio="none">
-            <rect class="svg-accent" x="0" y="0" width="6" height="210" fill="#0E85CC"/>
-            <rect class="svg-primary" x="6" y="0" width="2" height="210" fill="#0A1D37"/>
+          <!-- Design 2 : Soft Minimal Chic -->
+          <svg class="abs nb-bg-svg bg-layer bg-minimal" viewBox="0 0 148 210" preserveAspectRatio="none">
+            <rect class="svg-accent-stroke" x="10" y="10" width="128" height="190" rx="6" fill="none" stroke="#0E85CC" stroke-width=".45" opacity=".45"/>
+            <path class="svg-accent" d="M0,186 Q74,174 148,186 L148,210 L0,210 Z" fill="#0E85CC" opacity=".12"/>
+            <rect class="svg-accent" x="56" y="12" width="36" height="1.2" rx=".6" fill="#0E85CC"/>
           </svg>
+          <!-- Design 3 : Bicolore Moderne -->
+          <svg class="abs nb-bg-svg bg-layer bg-bicolor" viewBox="0 0 148 210" preserveAspectRatio="none">
+            <path class="svg-primary" d="M0,0 H148 V116 Q74,132 0,116 Z" fill="#0A1D37"/>
+            <path class="svg-accent" d="M0,116 Q74,132 148,116 V120 Q74,136 0,120 Z" fill="#0E85CC"/>
+          </svg>
+          <!-- Design 4 : Dark Atelier (filigrane géométrique subtil) -->
           <svg class="abs nb-bg-svg bg-layer bg-dark" viewBox="0 0 148 210" preserveAspectRatio="none">
-            <rect class="svg-accent-stroke" x="9" y="9" width="130" height="192" fill="none" stroke="#0E85CC" stroke-width=".6" opacity=".6"/>
-          </svg>
-          <svg class="abs nb-bg-svg bg-layer bg-geo" viewBox="0 0 148 210" preserveAspectRatio="none">
-            <polygon class="svg-primary" points="0,0 148,0 148,86 0,104" fill="#0A1D37"/>
-            <polygon class="svg-accent" points="0,104 148,86 148,91 0,109" fill="#0E85CC"/>
+            <g stroke="#FFFFFF" stroke-width=".3" opacity=".08" fill="none">
+              <circle cx="74" cy="105" r="56"/><circle cx="74" cy="105" r="78"/><line x1="12" y1="12" x2="136" y2="198"/><line x1="136" y1="12" x2="12" y2="198"/>
+            </g>
+            <rect class="svg-accent-stroke" x="9" y="9" width="130" height="192" rx="4" fill="none" stroke="#0E85CC" stroke-width=".6" opacity=".65"/>
           </svg>
           <div class="abs nb-logo-box"><img data-nb-logo="r" alt="Logo"></div>
           <div class="abs nb-title-wrap">
@@ -397,15 +443,18 @@ button:disabled { opacity:.6; cursor:progress; }
       </div></div>
 
       <div class="face"><span class="fl">COUVERTURE VERSO</span><div class="nb-scaler">
-        <div class="nb-page nb-verso" id="nbVerso" data-tpl="industrial">
-          <svg class="abs nb-bg-svg bg-layer bg-industrial" viewBox="0 0 148 210" preserveAspectRatio="none">
-            <g class="stripe-nb"></g>
+        <div class="nb-page nb-verso" id="nbVerso" data-tpl="editorial">
+          <svg class="abs nb-bg-svg bg-layer bg-editorial" viewBox="0 0 148 210" preserveAspectRatio="none">
+            <rect class="svg-accent" x="0" y="196" width="148" height="2" fill="#0E85CC"/>
           </svg>
-          <svg class="abs nb-bg-svg bg-layer bg-clean" viewBox="0 0 148 210" preserveAspectRatio="none">
-            <rect class="svg-accent" x="142" y="0" width="6" height="210" fill="#0E85CC"/>
+          <svg class="abs nb-bg-svg bg-layer bg-minimal" viewBox="0 0 148 210" preserveAspectRatio="none">
+            <rect class="svg-accent-stroke" x="10" y="10" width="128" height="190" rx="6" fill="none" stroke="#0E85CC" stroke-width=".45" opacity=".45"/>
+          </svg>
+          <svg class="abs nb-bg-svg bg-layer bg-bicolor" viewBox="0 0 148 210" preserveAspectRatio="none">
+            <rect class="svg-accent" x="0" y="0" width="148" height="4" fill="#0E85CC"/>
           </svg>
           <svg class="abs nb-bg-svg bg-layer bg-dark" viewBox="0 0 148 210" preserveAspectRatio="none">
-            <rect class="svg-accent-stroke" x="9" y="9" width="130" height="192" fill="none" stroke="#0E85CC" stroke-width=".6" opacity=".6"/>
+            <rect class="svg-accent-stroke" x="9" y="9" width="130" height="192" rx="4" fill="none" stroke="#0E85CC" stroke-width=".6" opacity=".65"/>
           </svg>
           <div class="abs nb-v-logo"><img data-nb-logo="v" alt="Logo"></div>
           <div class="abs nb-v-info" id="oVersoInfo"></div>
@@ -856,13 +905,13 @@ function(t){t.__bidiEngine__=t.prototype.__bidiEngine__=function(t){var r,n,i,a,
   var brand;
   try { brand = Object.assign({}, DEFAULTS, JSON.parse(localStorage.getItem(KEY) || '{}')); } catch (e) { brand = Object.assign({}, DEFAULTS); }
 
-  var currentTpl = 'industrial', is3d = true;
-  var TPL_KEY = 'progen_nb_tplcolors_v1', tplColors = {};
+  var currentTpl = 'editorial', is3d = true;
+  var TPL_KEY = 'progen_nb_tplcolors_v2', tplColors = {};
   try { tplColors = JSON.parse(localStorage.getItem(TPL_KEY) || '{}'); } catch (e) {}
 
   function defaultColors(tpl) {
-    if (tpl === 'clean') return { primary:brand.primary, accent:brand.accent, rectoBg:'#FFFFFF', versoBg:'#FFFFFF', titleColor:brand.primary, textColor:'#475569' };
-    if (tpl === 'geo')   return { primary:brand.primary, accent:brand.accent, rectoBg:'#FFFFFF', versoBg:'#FFFFFF', titleColor:brand.primary, textColor:'#475569' };
+    if (tpl === 'minimal') return { primary:brand.primary, accent:brand.accent, rectoBg:'#FAF8F5', versoBg:'#FAF8F5', titleColor:brand.primary, textColor:'#475569' };
+    if (tpl === 'bicolor') return { primary:brand.primary, accent:brand.accent, rectoBg:'#FFFFFF', versoBg:'#FFFFFF', titleColor:brand.primary, textColor:'#475569' };
     return { primary:brand.primary, accent:brand.accent, rectoBg:brand.primary, versoBg:brand.primary, titleColor:'#FFFFFF', textColor:'#CBD5E1' };
   }
   function getCols() { return Object.assign(defaultColors(currentTpl), tplColors[currentTpl] || {}); }
@@ -885,95 +934,114 @@ function(t){t.__bidiEngine__=t.prototype.__bidiEngine__=function(t){var r,n,i,a,
 
   function renderPen() {
     var bodyCol = $('iPenColor').value || getCols().primary;
+    var accentCol = getCols().accent;
     var fin = $('iPenFinish').value;
     var markMode = $('iPenMark').value;
-    var mHi = '#FFFFFF', mMid = '#CBD5E1', mDark = '#64748B', mDeep = '#334155';
-    if (fin === 'gold') { mHi = '#FEF9C3'; mMid = '#F59E0B'; mDark = '#B45309'; mDeep = '#78350F'; }
-    if (fin === 'black') { mHi = '#64748B'; mMid = '#334155'; mDark = '#1E293B'; mDeep = '#090D16'; }
+    var logoStyle = $('iPenLogoStyle').value;
+
+    /* Finitions métalliques haut de gamme */
+    var mHi = '#FFF5F0', mMid = '#E8B4A0', mDark = '#B87B65', mDeep = '#6E4234'; /* Or Rose / Champagne */
+    if (fin === 'chrome') { mHi = '#FFFFFF'; mMid = '#CBD5E1'; mDark = '#64748B'; mDeep = '#334155'; }
+    if (fin === 'gold')   { mHi = '#FEF9C3'; mMid = '#F59E0B'; mDark = '#B45309'; mDeep = '#78350F'; }
+    if (fin === 'black')  { mHi = '#64748B'; mMid = '#273244'; mDark = '#111827'; mDeep = '#05080F'; }
 
     var darkBody = isDarkHex(bodyCol);
     var txtCol = darkBody ? '#F8FAFC' : '#0F172A';
     var penTxt = ($('iPenText').value.trim() || brand.name || '').replace(/[<>&"]/g, '');
     var customLogo = brand.logoData || brand.logoUrl;
-    var logoSrc = customLogo || defaultLogoSvg(brand.name || 'LOGO', darkBody ? '#ffffff' : '#0A1D37', getCols().accent);
-    var useWhiteFilter = !!(customLogo && darkBody && $('iPenLogoWhite').checked);
+    var useWhite = !!(customLogo && logoStyle === 'white');
+    var usePill  = !!(customLogo && logoStyle === 'pill');
+    var logoSrc = customLogo || defaultLogoSvg(brand.name || 'LOGO', (darkBody && !usePill) ? '#ffffff' : '#0A1D37', accentCol);
 
     var showLogo = (markMode === 'both' || markMode === 'logo');
     var showText = (markMode === 'both' || markMode === 'text') && !!penTxt;
 
-    /* Positionnement précis du logo et du texte le long du cylindre (x=27..53, centre x=40, y=54..186) */
-    var markSvg = '';
+    /* 1. Stylo VERTICAL fuselé (à côté du carnet dans le coffret 3D) */
+    var vMark = '';
     if (showLogo && showText) {
-      markSvg =
-        '<g transform="translate(40,86) rotate(90)">' +
-          '<image href="' + logoSrc + '" x="-22" y="-9.5" width="44" height="19" preserveAspectRatio="xMidYMid meet"' + (useWhiteFilter ? ' filter="url(#penWhiteF)"' : '') + '/>' +
-        '</g>' +
-        '<text transform="translate(40,148) rotate(90)" text-anchor="middle" fill="' + txtCol + '" font-family="Montserrat,Arial,sans-serif" font-size="7.2" font-weight="700" letter-spacing="1.2" opacity=".92">' + penTxt.slice(0,18) + '</text>';
+      vMark =
+        (usePill ? '<rect x="37" y="72" width="22" height="44" rx="5" fill="#FFFFFF" opacity=".95"/>' : '') +
+        '<g transform="translate(48,94) rotate(90)"><image href="' + logoSrc + '" x="-20" y="-9.5" width="40" height="19" preserveAspectRatio="xMidYMid meet"' + (useWhite ? ' filter="url(#penWhiteV)"' : '') + '/></g>' +
+        '<text transform="translate(48,162) rotate(90)" text-anchor="middle" fill="' + txtCol + '" font-family="Montserrat,Arial,sans-serif" font-size="7.4" font-weight="700" letter-spacing="1.4" opacity=".94">' + penTxt.slice(0,18) + '</text>';
     } else if (showLogo) {
-      markSvg =
-        '<g transform="translate(40,122) rotate(90)">' +
-          '<image href="' + logoSrc + '" x="-34" y="-10" width="68" height="20" preserveAspectRatio="xMidYMid meet"' + (useWhiteFilter ? ' filter="url(#penWhiteF)"' : '') + '/>' +
-        '</g>';
+      vMark =
+        (usePill ? '<rect x="36.5" y="96" width="23" height="62" rx="6" fill="#FFFFFF" opacity=".95"/>' : '') +
+        '<g transform="translate(48,127) rotate(90)"><image href="' + logoSrc + '" x="-28" y="-10" width="56" height="20" preserveAspectRatio="xMidYMid meet"' + (useWhite ? ' filter="url(#penWhiteV)"' : '') + '/></g>';
     } else if (showText) {
-      markSvg =
-        '<text transform="translate(40,122) rotate(90)" text-anchor="middle" fill="' + txtCol + '" font-family="Montserrat,Arial,sans-serif" font-size="8.2" font-weight="800" letter-spacing="1.6" opacity=".94">' + penTxt.slice(0,22) + '</text>';
+      vMark = '<text transform="translate(48,132) rotate(90)" text-anchor="middle" fill="' + txtCol + '" font-family="Montserrat,Arial,sans-serif" font-size="8.2" font-weight="800" letter-spacing="1.8" opacity=".95">' + penTxt.slice(0,22) + '</text>';
     }
 
     $('penSvg').innerHTML =
       '<defs>' +
-        '<linearGradient id="penCyl" x1="0" y1="0" x2="1" y2="0">' +
-          '<stop offset="0%" stop-color="#000000" stop-opacity=".38"/>' +
-          '<stop offset="18%" stop-color="#FFFFFF" stop-opacity=".14"/>' +
-          '<stop offset="34%" stop-color="#FFFFFF" stop-opacity=".42"/>' +
-          '<stop offset="46%" stop-color="#FFFFFF" stop-opacity=".08"/>' +
-          '<stop offset="76%" stop-color="#000000" stop-opacity=".18"/>' +
-          '<stop offset="92%" stop-color="#000000" stop-opacity=".48"/>' +
-          '<stop offset="100%" stop-color="#FFFFFF" stop-opacity=".16"/>' +
+        '<linearGradient id="penSoftV" x1="0" y1="0" x2="1" y2="0">' +
+          '<stop offset="0%" stop-color="#000" stop-opacity=".34"/><stop offset="22%" stop-color="#fff" stop-opacity=".18"/>' +
+          '<stop offset="38%" stop-color="#fff" stop-opacity=".44"/><stop offset="56%" stop-color="#fff" stop-opacity=".05"/>' +
+          '<stop offset="84%" stop-color="#000" stop-opacity=".24"/><stop offset="100%" stop-color="#fff" stop-opacity=".15"/>' +
         '</linearGradient>' +
-        '<linearGradient id="penMetal" x1="0" y1="0" x2="1" y2="0">' +
-          '<stop offset="0%" stop-color="' + mDark + '"/>' +
-          '<stop offset="28%" stop-color="' + mHi + '"/>' +
-          '<stop offset="52%" stop-color="' + mMid + '"/>' +
-          '<stop offset="82%" stop-color="' + mDark + '"/>' +
-          '<stop offset="100%" stop-color="' + mDeep + '"/>' +
+        '<linearGradient id="penMetV" x1="0" y1="0" x2="1" y2="0">' +
+          '<stop offset="0%" stop-color="' + mDark + '"/><stop offset="32%" stop-color="' + mHi + '"/><stop offset="60%" stop-color="' + mMid + '"/><stop offset="100%" stop-color="' + mDeep + '"/>' +
         '</linearGradient>' +
-        '<linearGradient id="penClipG" x1="0" y1="0" x2="1" y2="0">' +
-          '<stop offset="0%" stop-color="' + mHi + '"/>' +
-          '<stop offset="55%" stop-color="' + mMid + '"/>' +
-          '<stop offset="100%" stop-color="' + mDeep + '"/>' +
-        '</linearGradient>' +
-        '<filter id="penWhiteF"><feColorMatrix type="matrix" values="0 0 0 0 1  0 0 0 0 1  0 0 0 0 1  0 0 0 0.95 0"/></filter>' +
-        '<clipPath id="barrelClip"><rect x="27" y="42" width="26" height="240" rx="4"/></clipPath>' +
+        '<filter id="penWhiteV"><feColorMatrix type="matrix" values="0 0 0 0 1  0 0 0 0 1  0 0 0 0 1  0 0 0 0.96 0"/></filter>' +
       '</defs>' +
-      /* Poussoir ergonomique biseauté */
-      '<path d="M33,12 C33,8 47,8 47,12 L48,26 L32,26 Z" fill="url(#penMetal)"/>' +
-      '<rect x="30" y="25" width="20" height="4" rx="1.5" fill="' + mDeep + '" opacity=".55"/>' +
-      '<path d="M29,28 L51,28 L53,42 L27,42 Z" fill="url(#penMetal)"/>' +
-      /* Corps cylindrique laqué principal */
-      '<rect x="27" y="42" width="26" height="240" rx="3" fill="' + bodyCol + '"/>' +
-      /* Marquage logo + texte gravé */
-      '<g clip-path="url(#barrelClip)">' + markSvg + '</g>' +
-      /* Reflet spéculaire 3D cylindrique par-dessus le marquage */
-      '<rect x="27" y="42" width="26" height="240" rx="3" fill="url(#penCyl)" pointer-events="none"/>' +
-      /* Double bague centrale chromée avec micro-ombres */
-      '<rect x="26.5" y="191" width="27" height="1.5" fill="#000000" opacity=".35"/>' +
-      '<rect x="26.2" y="192.5" width="27.6" height="6.5" rx="1" fill="url(#penMetal)"/>' +
-      '<rect x="26.5" y="199" width="27" height="1.8" fill="#000000" opacity=".3"/>' +
-      '<rect x="26.4" y="201" width="27.2" height="2.4" rx=".8" fill="url(#penMetal)"/>' +
-      /* Zone de grip satinée basse (subtiles stries) */
-      '<g opacity=".18" stroke="#000000" stroke-width="1">' +
-        '<line x1="28" y1="216" x2="52" y2="216"/><line x1="28" y1="221" x2="52" y2="221"/><line x1="28" y1="226" x2="52" y2="226"/><line x1="28" y1="231" x2="52" y2="231"/>' +
-        '<line x1="28" y1="236" x2="52" y2="236"/><line x1="28" y1="241" x2="52" y2="241"/><line x1="28" y1="246" x2="52" y2="246"/><line x1="28" y1="251" x2="52" y2="251"/>' +
-      '</g>' +
-      /* Ombre portée du clip sur le corps du stylo */
-      '<path d="M52,38 L56,42 L56,144 C56,149 52,152 48,152 L48,42 Z" fill="#000000" opacity=".28"/>' +
-      /* Clip métallique sculpté */
-      '<path d="M51,33 L60,33 C63,33 65,36 65,40 L63,138 C63,144 59,147 55.5,147 C53,147 52,145 52,142 L52,135 C55,134 57,131 57,126 L57,41 L51,41 Z" fill="url(#penClipG)" stroke="' + mDeep + '" stroke-width=".4"/>' +
-      /* Cône métallique poli + collerette + bille */
-      '<rect x="27" y="280" width="26" height="3.5" fill="url(#penMetal)"/>' +
-      '<polygon points="27,283.5 53,283.5 44.5,332 35.5,332" fill="url(#penMetal)"/>' +
-      '<polygon points="35.5,332 44.5,332 42,344 38,344" fill="' + mDeep + '"/>' +
-      '<circle cx="40" cy="346.5" r="2.6" fill="#0F172A"/>';
+      /* Sommet arrondi chic + bague accent */
+      '<path d="M40,16 C40,9 56,9 56,16 L57,28 L39,28 Z" fill="url(#penMetV)"/>' +
+      '<rect x="37" y="27" width="22" height="5" rx="2" fill="' + accentCol + '"/>' +
+      /* Silhouette fuselée organique (Baronfig / Parker moderne) */
+      '<path d="M36,32 C35,95 34.5,170 36,278 L60,278 C61.5,170 61,95 60,32 Z" fill="' + bodyCol + '"/>' +
+      vMark +
+      '<path d="M36,32 C35,95 34.5,170 36,278 L60,278 C61.5,170 61,95 60,32 Z" fill="url(#penSoftV)" pointer-events="none"/>' +
+      /* Bague fine métallique élégante */
+      '<rect x="35" y="210" width="26" height="4.5" rx="1.5" fill="url(#penMetV)"/>' +
+      /* Ombre du clip + Clip fin goutte d'eau */
+      '<path d="M59,34 L64,38 L62,140 C62,145 58,148 56,146 Z" fill="#000" opacity=".22"/>' +
+      '<path d="M58,31 L65,31 C68,31 70,34 69.5,39 L67,136 C66.8,142 64,145 61.5,145 C59.5,145 59,142 60,138 L62.5,40 L58,38 Z" fill="url(#penMetV)"/>' +
+      /* Cône fuselé doux + pointe bille */
+      '<path d="M36,278 C37.5,302 41,322 44.5,338 L51.5,338 C55,322 58.5,302 60,278 Z" fill="url(#penMetV)"/>' +
+      '<path d="M44.5,338 L51.5,338 L49.5,349 L46.5,349 Z" fill="' + mDeep + '"/>' +
+      '<circle cx="48" cy="351" r="2.4" fill="#0F172A"/>';
+
+    /* 2. GROS PLAN HORIZONTAL DU STYLO (lecture directe du logo et de la gravure) */
+    var hMark = '';
+    if (showLogo && showText) {
+      hMark =
+        (usePill ? '<rect x="112" y="26" width="62" height="28" rx="6" fill="#FFFFFF" opacity=".96"/>' : '') +
+        '<image href="' + logoSrc + '" x="116" y="28" width="54" height="24" preserveAspectRatio="xMidYMid meet"' + (useWhite ? ' filter="url(#penWhiteH)"' : '') + '/>' +
+        '<text x="234" y="43.5" text-anchor="middle" fill="' + txtCol + '" font-family="Montserrat,Arial,sans-serif" font-size="10.5" font-weight="700" letter-spacing="1.6" opacity=".95">' + penTxt.slice(0,22) + '</text>';
+    } else if (showLogo) {
+      hMark =
+        (usePill ? '<rect x="150" y="25" width="90" height="30" rx="7" fill="#FFFFFF" opacity=".96"/>' : '') +
+        '<image href="' + logoSrc + '" x="156" y="27" width="78" height="26" preserveAspectRatio="xMidYMid meet"' + (useWhite ? ' filter="url(#penWhiteH)"' : '') + '/>';
+    } else if (showText) {
+      hMark = '<text x="195" y="44" text-anchor="middle" fill="' + txtCol + '" font-family="Montserrat,Arial,sans-serif" font-size="11.5" font-weight="800" letter-spacing="2" opacity=".96">' + penTxt.slice(0,26) + '</text>';
+    }
+
+    $('penHorizSvg').innerHTML =
+      '<defs>' +
+        '<linearGradient id="penSoftH" x1="0" y1="0" x2="0" y2="1">' +
+          '<stop offset="0%" stop-color="#000" stop-opacity=".30"/><stop offset="22%" stop-color="#fff" stop-opacity=".22"/>' +
+          '<stop offset="36%" stop-color="#fff" stop-opacity=".46"/><stop offset="56%" stop-color="#fff" stop-opacity=".04"/>' +
+          '<stop offset="86%" stop-color="#000" stop-opacity=".26"/><stop offset="100%" stop-color="#fff" stop-opacity=".14"/>' +
+        '</linearGradient>' +
+        '<linearGradient id="penMetH" x1="0" y1="0" x2="0" y2="1">' +
+          '<stop offset="0%" stop-color="' + mDark + '"/><stop offset="32%" stop-color="' + mHi + '"/><stop offset="60%" stop-color="' + mMid + '"/><stop offset="100%" stop-color="' + mDeep + '"/>' +
+        '</linearGradient>' +
+        '<filter id="penWhiteH"><feColorMatrix type="matrix" values="0 0 0 0 1  0 0 0 0 1  0 0 0 0 1  0 0 0 0.96 0"/></filter>' +
+      '</defs>' +
+      /* Bouton poussoir gauche + bague accent */
+      '<path d="M20,31 C12,31 12,49 20,49 L36,50 L36,30 Z" fill="url(#penMetH)"/>' +
+      '<rect x="35" y="27" width="6" height="26" rx="2" fill="' + accentCol + '"/>' +
+      /* Corps fuselé horizontal */
+      '<path d="M41,25 C120,23.5 230,23.5 368,26 L368,54 C230,56.5 120,56.5 41,55 Z" fill="' + bodyCol + '"/>' +
+      hMark +
+      '<path d="M41,25 C120,23.5 230,23.5 368,26 L368,54 C230,56.5 120,56.5 41,55 Z" fill="url(#penSoftH)" pointer-events="none"/>' +
+      /* Bague métallique élégante */
+      '<rect x="292" y="24" width="6" height="32" rx="1.8" fill="url(#penMetH)"/>' +
+      /* Clip supérieur élégant */
+      '<path d="M40,25 L40,17 C40,14 44,12 50,12.5 L168,15 C175,15.2 178,18 178,20.5 C178,22.5 174,23 169,22 L52,19 L48,25 Z" fill="url(#penMetH)"/>' +
+      /* Cône fuselé + bille droite */
+      '<path d="M368,26 C398,28 424,32 446,36 L446,44 C424,48 398,52 368,54 Z" fill="url(#penMetH)"/>' +
+      '<path d="M446,36 L446,44 L459,41.8 L459,38.2 Z" fill="' + mDeep + '"/>' +
+      '<circle cx="461.5" cy="40" r="2.6" fill="#0F172A"/>';
   }
 
   function renderInnerPage() {
@@ -1003,12 +1071,21 @@ function(t){t.__bidiEngine__=t.prototype.__bidiEngine__=function(t){var r,n,i,a,
     document.querySelectorAll('.stripe-nb').forEach(function (g) { g.innerHTML = sh; });
 
     var custom = brand.logoData || brand.logoUrl;
-    var rDark = (currentTpl === 'geo') ? isDarkHex(c.primary) : isDarkHex(c.rectoBg);
+    var bStyle = $('iBookLogoStyle').value;
+    var rDark = (currentTpl === 'bicolor') ? isDarkHex(c.primary) : isDarkHex(c.rectoBg);
     var vDark = isDarkHex(c.versoBg);
     var lr = document.querySelector('img[data-nb-logo="r"]');
     var lv = document.querySelector('img[data-nb-logo="v"]');
-    if (lr) lr.src = custom || defaultLogoSvg(brand.name, rDark ? '#ffffff' : c.primary, c.accent);
-    if (lv) lv.src = custom || defaultLogoSvg(brand.name, vDark ? '#ffffff' : c.primary, c.accent);
+    if (lr) {
+      lr.src = custom || defaultLogoSvg(brand.name, (rDark && bStyle !== 'pill') ? '#ffffff' : c.primary, c.accent);
+      lr.classList.toggle('logo-white', !!(custom && bStyle === 'white'));
+      lr.classList.toggle('nb-logo-pill', !!(custom && bStyle === 'pill'));
+    }
+    if (lv) {
+      lv.src = custom || defaultLogoSvg(brand.name, (vDark && bStyle !== 'pill') ? '#ffffff' : c.primary, c.accent);
+      lv.classList.toggle('logo-white', !!(custom && bStyle === 'white'));
+      lv.classList.toggle('nb-logo-pill', !!(custom && bStyle === 'pill'));
+    }
     $('inLogo').src = custom || defaultLogoSvg(brand.name, c.primary, c.accent);
 
     $('oBookTitle').textContent = $('iBookTitle').value.trim() || 'CARNET DE NOTES';
@@ -1099,7 +1176,7 @@ function(t){t.__bidiEngine__=t.prototype.__bidiEngine__=function(t){var r,n,i,a,
       fillColInputs(); render();
     });
   });
-  ['iBookTitle','iBookSub','iEdition','iPageType','iPenText','iPenMark','iPenFinish','iPenColor','iPenLogoWhite'].forEach(function (id) { $(id).addEventListener('input', render); $(id).addEventListener('change', render); });
+  ['iBookTitle','iBookSub','iEdition','iPageType','iBookLogoStyle','iPenText','iPenMark','iPenFinish','iPenColor','iPenLogoStyle'].forEach(function (id) { $(id).addEventListener('input', render); $(id).addEventListener('change', render); });
 
   /* ---- Export PDF A5 & Impression ---- */
   var snap = $('snap');

@@ -94,8 +94,10 @@ button:disabled { opacity:.6; cursor:progress; }
 .cal-head { position:relative; height:36mm; padding:5mm 9mm; display:flex; align-items:center; justify-content:space-between; gap:8mm; overflow:hidden; flex:none; }
 .cal-head-bg { position:absolute; inset:0; width:100%; height:100%; z-index:0; }
 .cal-head-left { position:relative; z-index:2; display:flex; align-items:center; gap:5mm; }
-.cal-logo-box { width:38mm; height:22mm; display:flex; align-items:center; justify-content:flex-start; }
+.cal-logo-box { width:40mm; height:24mm; display:flex; align-items:center; justify-content:center; flex:none; }
 .cal-logo-box img { max-width:100%; max-height:100%; object-fit:contain; display:block; }
+.cal-logo-pill { background:#ffffff; padding:2.5mm 4mm; border-radius:2.5mm; box-shadow:0 1.5mm 4mm rgba(10,29,55,.18); }
+.logo-white { filter:brightness(0) invert(1); }
 .cal-brand-txt h2 { margin:0; font:800 17pt 'Montserrat',sans-serif; letter-spacing:.5pt; color:var(--title-color); text-transform:uppercase; }
 .cal-brand-txt p { margin:1.2mm 0 0; font-size:7.5pt; font-weight:600; letter-spacing:.8pt; color:var(--blue); text-transform:uppercase; }
 .cal-head-right { position:relative; z-index:2; text-align:right; }
@@ -265,6 +267,14 @@ button:disabled { opacity:.6; cursor:progress; }
         <option value="sn">Sénégal (4 avril, 1er mai, 15 août…)</option>
         <option value="fr">France (1er mai, 14 juillet, 11 nov…)</option>
         <option value="none">Aucun</option>
+      </select>
+    </div>
+    <div class="field">
+      <label for="iCalLogoStyle">Intégration du logo dans l'en-tête</label>
+      <select id="iCalLogoStyle">
+        <option value="auto">Automatique (couleur d'origine)</option>
+        <option value="white">Blanc (sur en-tête sombre)</option>
+        <option value="pill">Badge blanc arrondi (idéal logo fond blanc)</option>
       </select>
     </div>
     <div class="field">
@@ -838,7 +848,11 @@ function(t){t.__bidiEngine__=t.prototype.__bidiEngine__=function(t){var r,n,i,a,
     var holMap = HOLIDAYS[$('iHolidays').value] || {};
     var darkHead = (currentTpl !== 'clean');
     var custom = brand.logoData || brand.logoUrl;
-    $('calLogo').src = custom || defaultLogoSvg(brand.name, darkHead ? '#ffffff' : c.primary, c.accent);
+    var lStyle = $('iCalLogoStyle').value;
+    var calImg = $('calLogo');
+    calImg.src = custom || defaultLogoSvg(brand.name, (darkHead && lStyle !== 'pill') ? '#ffffff' : c.primary, c.accent);
+    calImg.classList.toggle('logo-white', !!(custom && lStyle === 'white'));
+    calImg.classList.toggle('cal-logo-pill', !!(custom && lStyle === 'pill'));
     $('oBrandName').textContent = brand.name || '[VOTRE ENTREPRISE]';
     $('oBrandSlogan').textContent = brand.activities || brand.slogan || '';
     $('oYear').textContent = year;
@@ -918,7 +932,7 @@ function(t){t.__bidiEngine__=t.prototype.__bidiEngine__=function(t){var r,n,i,a,
   });
   $('tabAnnual').addEventListener('click', function () { modeMonthly = false; $('tabAnnual').setAttribute('aria-selected', true); $('tabMonthly').setAttribute('aria-selected', false); $('monthField').hidden = true; $('bPdf').textContent = 'Enregistrer PDF (A4)'; render(); });
   $('tabMonthly').addEventListener('click', function () { modeMonthly = true; $('tabAnnual').setAttribute('aria-selected', false); $('tabMonthly').setAttribute('aria-selected', true); $('monthField').hidden = false; $('bPdf').textContent = 'Enregistrer PDF (12 mois)'; render(); });
-  ['iYear','iMonth','iHolidays','iSubtitle'].forEach(function (id) { $(id).addEventListener('input', render); $(id).addEventListener('change', render); });
+  ['iYear','iMonth','iHolidays','iSubtitle','iCalLogoStyle'].forEach(function (id) { $(id).addEventListener('input', render); $(id).addEventListener('change', render); });
 
   /* ---- Export PDF & Impression ---- */
   var snap = $('snap');
